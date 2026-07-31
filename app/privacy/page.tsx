@@ -13,56 +13,80 @@ const sections = [
   {
     title: "Information we collect",
     body:
-      "We collect only what is necessary to operate Nomy basic profile information (name, photo) from Google Sign-in, trip data you create (destinations, packing lists, notes, itineraries), approximate location when you use map or nearby features, and anonymous usage data to improve the app.",
+      "We collect only what is necessary to operate Nomy — basic profile information from Google Sign-in, the trip data you create, your device location when you use map, weather or nearby features, the messages you send to the AI assistant, and crash reports. You can also use Nomy as a guest, in which case no account is created and your data stays on your device until you choose to sign in.",
     list: [
-      "Google profile basics (name, avatar) when you sign in",
-      "Trip data destinations, packing lists, notes, itineraries",
-      "Approximate location only when maps or nearby are used",
-      "Anonymous usage data to improve reliability and UX"
+      "Google profile basics (name, email, avatar) when you sign in",
+      "Trip data — destinations, packing lists, itineraries, budgets, checklists and notes",
+      "Precise device location when you use maps, weather or nearby features",
+      "Messages you send to the Nomy AI assistant, and how many you send each day",
+      "Crash reports and diagnostic data when the app fails"
     ]
   },
   {
     title: "How we use your information",
     body:
-      "All data is used solely to operate and improve Nomy syncing trips across devices, providing context-aware AI answers, showing nearby recommendations, and keeping the app stable.",
+      "All data is used solely to operate and improve Nomy — syncing trips across devices, providing context-aware AI answers, showing nearby recommendations, and keeping the app stable. We do not profile you or build an advertising identity.",
     list: [
       "Sync trips and packing lists across your devices",
       "Provide AI travel assistance relevant to your destination",
-      "Show nearby places and recommendations based on your location",
+      "Show nearby places, weather and recommendations based on your location",
       "Keep the app stable and fix issues as they arise"
+    ]
+  },
+  {
+    title: "Location, specifically",
+    body:
+      "Nomy requests precise location because the Explore map, live weather and nearby-place features need it to be useful. You are asked for permission first, and the app works without it — you can still plan trips, pack and chat, you just lose the location-aware parts. Your coordinates are sent to our mapping, weather and geocoding providers at the moment you use those features so they can return a result. We never write your coordinates or a location history to our database; only the place name they resolve to is used in the moment and then discarded.",
+    list: [
+      "Permission is requested in context, never on first launch",
+      "Coordinates are used live, not logged or retained by us",
+      "You can revoke location access at any time in Android settings",
+      "Places you explicitly save are stored with their own coordinates — those are the place's, not yours"
     ]
   },
   {
     title: "What we don't do",
     body:
-      "We avoid everything most travel apps don't no advertising, no data sales, no dark patterns, no opaque tracking.",
+      "We avoid what most travel apps do not — no advertising, no data sales, no dark patterns, no opaque tracking.",
     list: [
       "We do not sell your personal data to any third party",
       "We do not use your data for advertising or tracking",
-      "We do not store your raw GPS location or history",
+      "We do not store your raw GPS location or location history",
       "We do not share your trip content with other users",
-      "We do not collect payment information core features are free"
+      "We do not collect payment information — core features are free"
     ]
   },
   {
     title: "Third-party services",
     body:
-      "Nomy uses trusted third-party services to power core features authentication, cloud storage, maps, and AI responses. Each operates under its own privacy policy and is selected for reliability and data safety. No third party is granted access beyond what's required to deliver the feature."
+      "Nomy relies on a small set of third-party services to deliver core features. Each receives only what that feature needs, operates under its own privacy policy, and is never granted access beyond it. Some are outside India, so your data may be processed abroad.",
+    list: [
+      "Google (Firebase Auth, Cloud Firestore, Crashlytics, Maps and Places) — sign-in, cloud sync, crash reporting, maps and place search",
+      "Groq — powers the AI assistant; receives your message plus relevant trip, weather and location-name context",
+      "OpenWeatherMap — receives coordinates to return local weather",
+      "OpenStreetMap (Nominatim, Overpass) and Wikipedia — receive coordinates or place names to resolve place details",
+      "Unsplash — receives destination keywords to return background imagery"
+    ]
   },
   {
     title: "Data retention & deletion",
     body:
-      "Your data is kept only while your account is active. You can delete your account and all associated data at any time from the Settings screen inside the app. Once deleted, your data is permanently removed from our systems."
+      "Your data is kept only while your account is active. You can delete your account and all associated data at any time from Profile → Settings inside the app. Deletion removes your trips, itineraries, saved places, checklists, notes, budgets, AI usage records and feedback from our servers, clears the local copy on your device, and deletes your sign-in account itself. It is permanent and cannot be undone."
   },
   {
     title: "Children",
     body:
-      "Nomy is not intended for children under 13. We do not knowingly collect data from children. If you believe a child has provided personal information, contact us and we will remove it promptly."
+      "Nomy is not intended for users under 18. Under India's Digital Personal Data Protection Act, 2023, processing a child's personal data requires verifiable consent from a parent or legal guardian, and we are not currently set up to obtain it. We therefore do not knowingly collect data from anyone under 18. If you believe a minor has provided personal information, contact us and we will remove it promptly."
+  },
+  {
+    title: "Your rights",
+    body:
+      "You can access and correct your profile and trip data directly in the app, export nothing you did not create, and erase everything through in-app account deletion. If you would like a copy of your data, or have a grievance about how it has been handled, write to us at the address below and we will respond within 30 days."
   },
   {
     title: "Updates & contact",
     body:
-      "We may update this policy as the app evolves. The effective date at the top always reflects the latest version. Questions or deletion requests reach out through the contact page."
+      "We may update this policy as the app evolves. The effective date at the top always reflects the latest version. For questions, data requests or deletion help, reach out through the contact page or email hello@nomy.app."
   }
 ];
 
@@ -86,7 +110,7 @@ export default function PrivacyPage() {
               </h1>
               <div className="reveal-element">
                 <p className="text-[12px] font-medium uppercase tracking-[0.15em] text-forest/55">
-                  Effective date · April 17, 2026
+                  Effective date · August 1, 2026
                 </p>
                 <p className="mt-5 max-w-lg text-[15px] leading-7 text-forest/74">
                   Your privacy matters to us. This page explains what data Nomy
