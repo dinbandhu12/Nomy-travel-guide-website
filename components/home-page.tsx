@@ -590,13 +590,15 @@ export default function HomePage() {
 
                   {/* Right — real chat screenshot */}
                   <div className="relative z-10 flex justify-center">
-                    <Image
-                      src="/images/mockups/nomy-chat.png"
-                      alt="Nomy AI chat interface"
-                      width={300}
-                      height={480}
-                      className="h-auto w-full max-w-[300px] drop-shadow-[0_40px_80px_rgba(0,0,0,0.45)]"
-                    />
+                    <div className="w-full max-w-[300px] overflow-hidden rounded-[32px] border border-white/15 bg-[#0C0C0C] shadow-[0_40px_80px_-20px_rgba(0,0,0,0.5)]">
+                      <Image
+                        src="/images/app/chat-dark.png"
+                        alt="Nomy AI answering what to carry on a sleeper train, with a follow-up question about adding items to the packing list"
+                        width={720}
+                        height={1224}
+                        className="h-auto w-full"
+                      />
+                    </div>
                   </div>
                 </div>
               </div>
