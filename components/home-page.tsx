@@ -593,9 +593,9 @@ export default function HomePage() {
                     <div className="w-full max-w-[300px] overflow-hidden rounded-[36px] border border-white/15 md:max-w-[340px] bg-[#0C0C0C] shadow-[0_40px_80px_-20px_rgba(0,0,0,0.5)]">
                       <Image
                         src="/images/app/chat-dark.png"
-                        alt="Nomy AI answering what to carry on a sleeper train, with a follow-up question about adding items to the packing list"
+                        alt="Nomy AI answering which of the 31 unpacked items matter most for tomorrow's Goa trip, and offering to add them to the packing list"
                         width={720}
-                        height={1224}
+                        height={1419}
                         className="h-auto w-full"
                       />
                     </div>
