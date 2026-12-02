@@ -43,6 +43,7 @@ import {
 import { cn } from "@/lib/utils";
 import PageFooter from "@/components/page-footer";
 import { ScrollTrigger, setupGsap } from "@/lib/gsap";
+import { revealAll } from "@/lib/reveal";
 
 const appScreens = [
   {
@@ -81,16 +82,7 @@ export default function HomePage() {
 
     const gsap = setupGsap();
     const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>(".section-block").forEach((section) => {
-        gsap.from(section.querySelectorAll(".reveal-element"), {
-          y: 40,
-          opacity: 0,
-          duration: 0.95,
-          ease: "power4.out",
-          stagger: 0.1,
-          scrollTrigger: { trigger: section, start: "top 85%" }
-        });
-      });
+      if (rootRef.current) revealAll(rootRef.current);
     }, rootRef);
 
     return () => {
@@ -137,7 +129,7 @@ export default function HomePage() {
           </Link>
           <nav className="hidden items-center gap-8 text-sm text-forest/78 lg:flex">
             {navItems.map((item) => (
-              <a
+              <Link
                 key={item}
                 href={
                   item === "Contact"
@@ -153,7 +145,7 @@ export default function HomePage() {
                 className="transition hover:text-forest hover:font-bold"
               >
                 {item}
-              </a>
+              </Link>
             ))}
           </nav>
           <div className="flex items-center gap-3">
@@ -185,7 +177,7 @@ export default function HomePage() {
         >
           <nav className="mx-4 flex flex-col gap-1 py-4">
             {navItems.map((item) => (
-              <a
+              <Link
                 key={item}
                 href={
                   item === "Contact"
@@ -202,7 +194,7 @@ export default function HomePage() {
                 className="rounded-xl px-4 py-3 text-sm font-medium text-forest/80 transition hover:bg-forest/5"
               >
                 {item}
-              </a>
+              </Link>
             ))}
             <a
               href={APK_URL}
@@ -626,7 +618,7 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="mt-14 grid gap-10 md:grid-cols-[1fr_1.05fr] md:items-center">
+            <div className="mt-14 grid grid-cols-[minmax(0,1fr)] gap-10 md:grid-cols-[1fr_1.05fr] md:items-center">
               <div className="reveal-element">
                 <a
                   href="/features"
@@ -1002,7 +994,7 @@ function HeroSection() {
               <svg
                 aria-hidden
                 viewBox="0 0 32 32"
-                className="absolute -right-8 -top-2 h-7 w-7 text-[#F5C147] md:-right-10"
+                className="absolute -right-5 -top-2 h-7 w-7 text-[#F5C147] md:-right-10"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="2.5"

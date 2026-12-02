@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { APP_VERSION, APK_URL, navItems } from "@/lib/data";
@@ -9,6 +10,7 @@ import { cn } from "@/lib/utils";
 
 export default function PageNav() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
 
   const href = (item: string) =>
     item === "Contact"
@@ -38,13 +40,17 @@ export default function PageNav() {
         </Link>
         <nav className="hidden items-center gap-8 text-sm text-forest/78 lg:flex">
           {navItems.map((item) => (
-            <a
+            <Link
               key={item}
               href={href(item)}
-              className="transition hover:text-forest hover:font-bold"
+              aria-current={pathname === href(item) ? "page" : undefined}
+              className={cn(
+                "transition hover:text-forest hover:font-bold",
+                pathname === href(item) && "font-bold text-forest"
+              )}
             >
               {item}
-            </a>
+            </Link>
           ))}
         </nav>
         <div className="flex items-center gap-3">
@@ -72,14 +78,18 @@ export default function PageNav() {
       >
         <nav className="mx-4 flex flex-col gap-1 py-4">
           {navItems.map((item) => (
-            <a
+            <Link
               key={item}
               href={href(item)}
               onClick={() => setOpen(false)}
-              className="rounded-xl px-4 py-3 text-sm font-medium text-forest/80 transition hover:bg-forest/5"
+              aria-current={pathname === href(item) ? "page" : undefined}
+              className={cn(
+                "rounded-xl px-4 py-3 text-sm font-medium text-forest/80 transition hover:bg-forest/5",
+                pathname === href(item) && "bg-forest/5 font-bold text-forest"
+              )}
             >
               {item}
-            </a>
+            </Link>
           ))}
           <a
             href={APK_URL}

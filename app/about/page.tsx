@@ -2,6 +2,7 @@ import Link from "next/link";
 import {
   ArrowUpRight,
   Backpack,
+  Check,
   Compass,
   Download,
   MapPinned,
@@ -48,41 +49,50 @@ const values = [
 
 const timeline = [
   {
-    label: "The Idea",
-    text: "Started as a packing list generator a simple tool to stop overpacking for India trips.",
+    label: "The idea",
+    title: "A packing list that thinks",
+    text: "Started as a packing list generator — a simple tool to stop overpacking for India trips.",
     done: true
   },
   {
     label: "Stage 1–2",
-    text: "Built the design system, auth, and packing engine. First real build on Android.",
+    title: "Foundations",
+    text: "Built the design system, sign-in and the packing engine. First real build on Android.",
     done: true
   },
   {
     label: "Stage 3",
-    text: "Added Google Maps, any-place trips from a map pin, and 30 curated destinations across India.",
+    title: "Maps and any place",
+    text: "Added Google Maps, trips from any map pin, and 30 curated destinations across India.",
     done: true
   },
   {
     label: "Stage 4",
-    text: "Integrated AI for chat and itinerary generation with editable daily plans.",
+    title: "Nomy AI arrives",
+    text: "AI chat and day-by-day itineraries you can edit.",
     done: true
   },
   {
     label: "Stage 5–6",
-    text: "Polish, performance, budget tracker, checklist, notes, AI context v2 with GPS and season awareness.",
+    title: "Polish and trip tools",
+    text: "Performance, budget tracker, checklist, notes, and an AI that knows where you are and what season it is.",
     done: true
   },
   {
     label: "v1.5 – 1.6",
-    text: "Journeys and tickets, travel-day reminders, a Home that shows your day, search, and packing built around who's going.",
+    title: "Journeys and reminders",
+    text: "Train and flight tickets, travel-day reminders, a Home that shows your day, search, and packing built around who's going.",
     done: true
   },
   {
     label: "Now",
-    text: "Preparing for Play Store launch. Billing setup in progress, then publish.",
+    title: "Play Store launch",
+    text: "Billing setup in progress, then publish.",
     done: false
   }
 ];
+
+const stagesDone = timeline.filter((t) => t.done).length;
 
 export default function AboutPage() {
   return (
@@ -291,62 +301,122 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* TIMELINE */}
+        {/* TIMELINE — the build as a process */}
         <section className="reveal-section px-6 py-24 md:py-32">
-          <div className="mx-auto max-w-[1400px]">
-            <div className="reveal-element text-[11px] font-medium uppercase tracking-[0.2em] text-forest/70">
-              // Build journey
-            </div>
-            <div className="mt-5 grid gap-12 md:grid-cols-[1fr_1fr] md:gap-16">
-              <h2 className="reveal-element font-semibold text-[40px] leading-[1.05] tracking-[-0.03em] text-forest md:text-[56px]">
+          <div className="mx-auto grid max-w-[1400px] gap-14 md:grid-cols-[0.85fr_1.15fr] md:gap-20">
+            <div className="h-fit md:sticky md:top-32">
+              <div className="reveal-element text-[11px] font-medium uppercase tracking-[0.2em] text-forest/70">
+                // Build journey
+              </div>
+              <h2 className="reveal-element mt-5 font-semibold text-[40px] leading-[1.05] tracking-[-0.03em] text-forest md:text-[56px]">
                 From idea
                 <br />
                 <span className="font-serif italic font-normal">to launch</span>
               </h2>
-              <p className="reveal-element max-w-lg text-[15px] leading-7 text-forest/74">
-                Built stage by stage no big team, no outside funding. Just
+              <p className="reveal-element mt-6 max-w-md text-[15px] leading-7 text-forest/74">
+                Built stage by stage — no big team, no outside funding. Just
                 consistent progress toward a product worth launching.
               </p>
-            </div>
 
-            <div className="mt-14 border-t border-forest/15">
-              {timeline.map((item, idx) => (
-                <div
-                  key={item.label}
-                  className="reveal-element flex flex-col gap-3 border-b border-forest/15 py-6 md:flex-row md:items-start md:justify-between md:gap-10"
-                >
-                  <div className="flex items-start gap-6">
-                    <span className="text-xs font-medium tracking-[0.15em] text-forest/70 md:pt-1">
-                      0{idx + 1}
-                    </span>
-                    <div>
-                      <p className="text-[16px] font-semibold text-forest">
-                        {item.label}
-                      </p>
-                      <p className="mt-2 max-w-md text-[13px] leading-6 text-forest/68">
-                        {item.text}
-                      </p>
-                    </div>
-                  </div>
-                  <span
-                    className={
-                      item.done
-                        ? "inline-flex h-fit items-center gap-1.5 rounded-full bg-forest/8 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.15em] text-forest/72"
-                        : "inline-flex h-fit items-center gap-1.5 rounded-full bg-mint/30 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.15em] text-forest"
-                    }
-                  >
+              <div className="reveal-element mt-10 max-w-md rounded-[20px] border border-forest/10 bg-white/70 p-6 shadow-[0_20px_50px_-30px_rgba(5,48,95,0.35)]">
+                <p className="text-[11px] font-medium uppercase tracking-[0.15em] text-forest/70">
+                  Progress
+                </p>
+                <p className="mt-2 text-[26px] font-semibold tracking-tight text-forest">
+                  {stagesDone} of {timeline.length} stages
+                </p>
+                <div className="mt-4 flex gap-1.5">
+                  {timeline.map((t) => (
                     <span
+                      key={t.label}
                       className={
-                        item.done
-                          ? "h-1.5 w-1.5 rounded-full bg-forest/60"
-                          : "h-1.5 w-1.5 rounded-full bg-forest animate-pulse"
+                        t.done
+                          ? "h-1.5 flex-1 rounded-full bg-forest"
+                          : "h-1.5 flex-1 animate-pulse rounded-full bg-mint-deep"
                       }
                     />
-                    {item.done ? "Complete" : "In progress"}
-                  </span>
+                  ))}
                 </div>
-              ))}
+                <p className="mt-4 text-[13px] leading-6 text-forest/72">
+                  Next: {timeline.find((t) => !t.done)?.title}
+                </p>
+              </div>
             </div>
+
+            <ol>
+              {timeline.map((item, idx) => (
+                <li key={item.label} className="reveal-element relative pb-5 pl-16 last:pb-0">
+                  {/* rail to the next step: from under this marker to the
+                      top of the next one, so it never runs past the last */}
+                  {idx < timeline.length - 1 && (
+                    <span
+                      aria-hidden
+                      className="absolute -bottom-5 left-[19px] top-[60px] w-px bg-forest/15"
+                    />
+                  )}
+                  <span
+                    aria-hidden
+                    className={
+                      item.done
+                        ? "absolute left-0 top-5 flex h-10 w-10 items-center justify-center rounded-full bg-forest text-white"
+                        : "absolute left-0 top-5 flex h-10 w-10 items-center justify-center rounded-full border-2 border-mint-deep bg-[#F4EFE6]"
+                    }
+                  >
+                    {item.done ? (
+                      <Check className="h-4 w-4" />
+                    ) : (
+                      <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-mint-deep" />
+                    )}
+                  </span>
+                  <div
+                    className={
+                      item.done
+                        ? "rounded-[20px] border border-forest/10 bg-white/70 p-5 md:p-6"
+                        : "rounded-[20px] bg-forest p-5 text-white shadow-[0_24px_60px_-28px_rgba(5,48,95,0.6)] md:p-6"
+                    }
+                  >
+                    <div className="flex items-center justify-between gap-4">
+                      <span
+                        className={
+                          item.done
+                            ? "text-[11px] font-medium uppercase tracking-[0.15em] text-forest/70"
+                            : "text-[11px] font-medium uppercase tracking-[0.15em] text-mint"
+                        }
+                      >
+                        {item.label}
+                      </span>
+                      <span
+                        className={
+                          item.done
+                            ? "text-[11px] font-medium uppercase tracking-[0.15em] text-forest/70"
+                            : "text-[11px] font-medium uppercase tracking-[0.15em] text-white/80"
+                        }
+                      >
+                        {item.done ? "Done" : "In progress"}
+                      </span>
+                    </div>
+                    <p
+                      className={
+                        item.done
+                          ? "mt-3 text-[18px] font-semibold tracking-tight text-forest"
+                          : "mt-3 text-[18px] font-semibold tracking-tight text-white"
+                      }
+                    >
+                      {item.title}
+                    </p>
+                    <p
+                      className={
+                        item.done
+                          ? "mt-2 max-w-xl text-[14px] leading-6 text-forest/72"
+                          : "mt-2 max-w-xl text-[14px] leading-6 text-white/80"
+                      }
+                    >
+                      {item.text}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 

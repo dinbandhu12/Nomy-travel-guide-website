@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import Lenis from "lenis";
 import { ScrollTrigger, setupGsap } from "@/lib/gsap";
+import { revealAll } from "@/lib/reveal";
 
 export default function SmoothScroll({
   children
@@ -22,18 +23,7 @@ export default function SmoothScroll({
 
     const gsap = setupGsap();
     const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>(".reveal-section").forEach((section) => {
-        const targets = section.querySelectorAll(".reveal-element");
-        if (targets.length === 0) return;
-        gsap.from(targets, {
-          y: 40,
-          opacity: 0,
-          duration: 0.95,
-          ease: "power4.out",
-          stagger: 0.1,
-          scrollTrigger: { trigger: section, start: "top 85%" }
-        });
-      });
+      if (rootRef.current) revealAll(rootRef.current);
     }, rootRef);
 
     return () => {

@@ -69,6 +69,11 @@ img {
   will-change: transform, opacity;
 }
 
+/* Set by the inline script in layout.tsx; lib/reveal.ts fades them in. */
+html.js-reveal .reveal-element {
+  opacity: 0;
+}
+
 .parallax-wrap {
   overflow: hidden;
 }

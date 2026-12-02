@@ -48,7 +48,22 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${serif.variable}`}>
+    <html
+      lang="en"
+      className={`${inter.variable} ${serif.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        {/* Hide .reveal-element before the first paint, so a page never
+            shows fully and then blinks out when the fade-in starts. If the
+            animation code has not run in 4s, show everything instead. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "document.documentElement.classList.add('js-reveal');setTimeout(function(){if(!window.__nomyReveal)document.documentElement.classList.remove('js-reveal')},4000);"
+          }}
+        />
+      </head>
       <body className="font-sans text-ink antialiased">
         {children}
       </body>

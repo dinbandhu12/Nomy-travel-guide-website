@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { APK_URL, footerLinks } from "@/lib/data";
 
 export default function PageFooter() {
@@ -48,12 +49,14 @@ export default function PageFooter() {
                       : link === "How It Works"
                       ? "/features#how-it-works"
                       : "#";
-                  return (
-                    <a
-                      key={link}
-                      href={href}
-                      className="block text-[13px] text-forest/72 transition hover:text-forest"
-                    >
+                  const cls =
+                    "block text-[13px] font-medium text-forest/72 transition hover:font-semibold hover:text-forest";
+                  return href.startsWith("/") ? (
+                    <Link key={link} href={href} className={cls}>
+                      {link}
+                    </Link>
+                  ) : (
+                    <a key={link} href={href} className={cls}>
                       {link}
                     </a>
                   );
