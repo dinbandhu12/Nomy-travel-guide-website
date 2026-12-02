@@ -30,7 +30,7 @@ export default function ContactPage() {
         {/* HERO */}
         <section className="reveal-section px-6 pb-20 pt-20 md:pb-28 md:pt-28">
           <div className="mx-auto max-w-[1400px]">
-            <div className="reveal-element text-[11px] font-medium uppercase tracking-[0.2em] text-forest/58">
+            <div className="reveal-element text-[11px] font-medium uppercase tracking-[0.2em] text-forest/70">
               // Contact
             </div>
             <div className="mt-5 grid gap-12 md:grid-cols-[1fr_1fr] md:gap-16">
@@ -61,7 +61,7 @@ export default function ContactPage() {
                   <div className="font-semibold text-[32px] leading-none tracking-tight text-forest">
                     {s.n}
                   </div>
-                  <p className="mt-3 text-[13px] text-forest/62">{s.label}</p>
+                  <p className="mt-3 text-[13px] text-forest/70">{s.label}</p>
                 </div>
               ))}
             </div>
@@ -89,7 +89,7 @@ export default function ContactPage() {
                   backgroundSize: "18px 18px"
                 }} />
 
-                <div className="relative flex min-h-[520px] flex-col justify-between p-8 md:min-h-[620px] md:p-10">
+                <div className="relative flex h-full min-h-[520px] flex-col justify-between p-8 md:min-h-[620px] md:p-10">
                   <div>
                     <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/12 px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.15em] text-white backdrop-blur">
                       <span className="h-1.5 w-1.5 rounded-full bg-mint" />
@@ -105,14 +105,14 @@ export default function ContactPage() {
                   </div>
 
                   {/* centered blur info card */}
-                  <div className="mt-8 rounded-[18px] border border-white/30 bg-white/18 p-5 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.45)] backdrop-blur-xl md:p-6">
+                  <div className="mt-8 rounded-[18px] border border-white/25 bg-forest/30 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_20px_60px_-20px_rgba(0,0,0,0.45)] backdrop-blur-2xl backdrop-saturate-150 [text-shadow:0_1px_2px_rgba(0,0,0,0.25)] md:p-6">
                     <div className="space-y-4">
                       <div className="flex items-start gap-3">
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/25 text-white backdrop-blur">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/12 text-white">
                           <Mail className="h-[18px] w-[18px]" />
                         </div>
                         <div>
-                          <p className="text-[11px] font-medium uppercase tracking-[0.15em] text-white/75">
+                          <p className="text-[11px] font-medium uppercase tracking-[0.15em] text-white/80">
                             Email
                           </p>
                           <a
@@ -124,14 +124,14 @@ export default function ContactPage() {
                         </div>
                       </div>
 
-                      <div className="h-px bg-white/20" />
+                      <div className="h-px bg-white/15" />
 
                       <div className="flex items-start gap-3">
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/25 text-white backdrop-blur">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/12 text-white">
                           <Clock className="h-[18px] w-[18px]" />
                         </div>
                         <div>
-                          <p className="text-[11px] font-medium uppercase tracking-[0.15em] text-white/75">
+                          <p className="text-[11px] font-medium uppercase tracking-[0.15em] text-white/80">
                             Reply time
                           </p>
                           <p className="mt-1 text-[15px] font-semibold text-white">
@@ -140,14 +140,14 @@ export default function ContactPage() {
                         </div>
                       </div>
 
-                      <div className="h-px bg-white/20" />
+                      <div className="h-px bg-white/15" />
 
                       <div className="flex items-start gap-3">
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/25 text-white backdrop-blur">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/12 text-white">
                           <MapPin className="h-[18px] w-[18px]" />
                         </div>
                         <div>
-                          <p className="text-[11px] font-medium uppercase tracking-[0.15em] text-white/75">
+                          <p className="text-[11px] font-medium uppercase tracking-[0.15em] text-white/80">
                             Based in
                           </p>
                           <p className="mt-1 text-[15px] font-semibold text-white">
@@ -184,7 +184,7 @@ export default function ContactPage() {
                   </div>
                 ) : (
                   <>
-                    <div className="text-[11px] font-medium uppercase tracking-[0.2em] text-forest/58">
+                    <div className="text-[11px] font-medium uppercase tracking-[0.2em] text-forest/70">
                       // Send a message
                     </div>
                     <h3 className="mt-3 font-semibold text-[28px] leading-tight tracking-tight text-forest">
@@ -206,7 +206,7 @@ export default function ContactPage() {
                           type="text"
                           required
                           placeholder="Your full name"
-                          className="w-full rounded-xl border border-forest/15 bg-white px-4 py-3 text-[14px] text-forest placeholder:text-forest/45 outline-none transition focus:border-forest/40"
+                          className="w-full rounded-xl border border-forest/15 bg-white px-4 py-3 text-[14px] text-forest placeholder:text-forest/70 outline-none transition focus:border-forest/40"
                         />
                       </div>
                       <div>
@@ -221,7 +221,7 @@ export default function ContactPage() {
                           type="email"
                           required
                           placeholder="hello@example.com"
-                          className="w-full rounded-xl border border-forest/15 bg-white px-4 py-3 text-[14px] text-forest placeholder:text-forest/45 outline-none transition focus:border-forest/40"
+                          className="w-full rounded-xl border border-forest/15 bg-white px-4 py-3 text-[14px] text-forest placeholder:text-forest/70 outline-none transition focus:border-forest/40"
                         />
                       </div>
                       <div>
@@ -254,7 +254,7 @@ export default function ContactPage() {
                           required
                           rows={5}
                           placeholder="What's on your mind?"
-                          className="w-full resize-none rounded-xl border border-forest/15 bg-white px-4 py-3 text-[14px] text-forest placeholder:text-forest/45 outline-none transition focus:border-forest/40"
+                          className="w-full resize-none rounded-xl border border-forest/15 bg-white px-4 py-3 text-[14px] text-forest placeholder:text-forest/70 outline-none transition focus:border-forest/40"
                         />
                       </div>
                       <button
@@ -264,7 +264,7 @@ export default function ContactPage() {
                         Send Message
                         <ArrowUpRight className="h-4 w-4" />
                       </button>
-                      <p className="text-center text-[12px] text-forest/55">
+                      <p className="text-center text-[12px] text-forest/70">
                         Or email directly at{" "}
                         <a
                           href="mailto:hello@nomy.app"
@@ -284,7 +284,7 @@ export default function ContactPage() {
         {/* FAQ */}
         <section className="reveal-section bg-[#F0E9D9] px-6 py-24 md:py-32">
           <div className="mx-auto max-w-[1400px]">
-            <div className="reveal-element text-[11px] font-medium uppercase tracking-[0.2em] text-forest/58">
+            <div className="reveal-element text-[11px] font-medium uppercase tracking-[0.2em] text-forest/70">
               // FAQ
             </div>
             <div className="mt-5 grid gap-12 md:grid-cols-[1fr_1fr] md:gap-16">
@@ -304,7 +304,7 @@ export default function ContactPage() {
                 {
                   q: "Is Nomy free to download?",
                   a:
-                    "Yes — Nomy is free on Android. Smart packing, itineraries, and place discovery stay free forever. No hidden fees, no surprise paywalls."
+                    "Yes — Nomy is free on Android. Packing, itineraries, tickets and reminders are free. No hidden fees, no surprise paywalls."
                 },
                 {
                   q: "When will Nomy launch on iOS?",
@@ -357,7 +357,7 @@ export default function ContactPage() {
                   Want to know the story{" "}
                   <span className="font-serif italic font-normal">behind Nomy?</span>
                 </h2>
-                <p className="mx-auto mt-4 max-w-md text-[15px] leading-7 text-forest/62">
+                <p className="mx-auto mt-4 max-w-md text-[15px] leading-7 text-forest/70">
                   One builder, one problem, one app for India. Read why Nomy exists and what we&apos;re working towards.
                 </p>
                 <a

@@ -42,7 +42,7 @@ const values = [
     icon: MapPinned,
     title: "Free for the basics, always",
     text:
-      "Smart packing, trip planning, and nearby discovery stay free. Premium is reserved for power users who want unlimited AI."
+      "Packing, trip planning, tickets and reminders stay free. A premium plan is planned for people who want unlimited Nomy AI."
   }
 ];
 
@@ -59,7 +59,7 @@ const timeline = [
   },
   {
     label: "Stage 3",
-    text: "Added Google Maps, place discovery, and curated destinations across India.",
+    text: "Added Google Maps, any-place trips from a map pin, and 30 curated destinations across India.",
     done: true
   },
   {
@@ -70,6 +70,11 @@ const timeline = [
   {
     label: "Stage 5–6",
     text: "Polish, performance, budget tracker, checklist, notes, AI context v2 with GPS and season awareness.",
+    done: true
+  },
+  {
+    label: "v1.5 – 1.6",
+    text: "Journeys and tickets, travel-day reminders, a Home that shows your day, search, and packing built around who's going.",
     done: true
   },
   {
@@ -88,7 +93,7 @@ export default function AboutPage() {
         {/* HERO */}
         <section className="reveal-section px-6 pb-20 pt-20 md:pb-28 md:pt-28">
           <div className="mx-auto max-w-[1400px]">
-            <div className="reveal-element text-[11px] font-medium uppercase tracking-[0.2em] text-forest/58">
+            <div className="reveal-element text-[11px] font-medium uppercase tracking-[0.2em] text-forest/70">
               // About Nomy
             </div>
             <div className="mt-5 grid gap-12 md:grid-cols-[1fr_1fr] md:gap-16">
@@ -126,7 +131,7 @@ export default function AboutPage() {
                 ["Core", "Always free"]
               ].map(([label, value]) => (
                 <div key={label}>
-                  <p className="text-[12px] text-forest/55">{label}</p>
+                  <p className="text-[12px] text-forest/70">{label}</p>
                   <p className="mt-2 text-[14px] font-medium text-forest">
                     {value}
                   </p>
@@ -139,7 +144,7 @@ export default function AboutPage() {
         {/* THE PROBLEM */}
         <section className="reveal-section px-6 py-24 md:py-32">
           <div className="mx-auto max-w-[1400px]">
-            <div className="reveal-element text-[11px] font-medium uppercase tracking-[0.2em] text-forest/58">
+            <div className="reveal-element text-[11px] font-medium uppercase tracking-[0.2em] text-forest/70">
               // The problem
             </div>
             <div className="mt-5 grid gap-12 md:grid-cols-[1fr_1fr] md:gap-16">
@@ -208,7 +213,7 @@ export default function AboutPage() {
         {/* VALUES */}
         <section className="reveal-section bg-[#F0E9D9] px-6 py-24 md:py-32">
           <div className="mx-auto max-w-[1400px]">
-            <div className="reveal-element text-[11px] font-medium uppercase tracking-[0.2em] text-forest/58">
+            <div className="reveal-element text-[11px] font-medium uppercase tracking-[0.2em] text-forest/70">
               // What we believe
             </div>
             <div className="mt-5 grid gap-12 md:grid-cols-[1fr_1fr] md:gap-16">
@@ -252,7 +257,7 @@ export default function AboutPage() {
         {/* LANGUAGE */}
         <section className="reveal-section px-6 py-24 md:py-32">
           <div className="mx-auto max-w-[1400px]">
-            <div className="reveal-element text-[11px] font-medium uppercase tracking-[0.2em] text-forest/58">
+            <div className="reveal-element text-[11px] font-medium uppercase tracking-[0.2em] text-forest/70">
               // Language support
             </div>
             <div className="mt-5 grid gap-12 md:grid-cols-[1fr_1fr] md:gap-16">
@@ -260,24 +265,24 @@ export default function AboutPage() {
                 Built for
                 <br />
                 <span className="font-serif italic font-normal">
-                  भारत, in Hindi
+                  भारत, Hindi next
                 </span>
               </h2>
               <div className="reveal-element">
                 <p className="max-w-lg text-[15px] leading-7 text-forest/74">
-                  Nomy supports Hindi as a first-class language. Switch the app to Hindi at any time — packing lists, AI chat, trip details, and navigation all work in Hindi out of the box. More Indian languages are planned as the app grows. <br />
-                  <span className="text-[12px] italic">"The default app language is English, but you can change it to Hindi from the settings."</span>
+                  Nomy is in English today. Hindi is next: the language picker
+                  is already in Settings, and when Hindi arrives it will cover
+                  the whole app, from packing lists and trip details to Nomy AI.
+                  More Indian languages will follow.
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3">
-                  {["हिंदी", "English"].map((lang) => (
-                    <span
-                      key={lang}
-                      className="rounded-full border border-forest/15 bg-white px-5 py-2 text-[14px] font-medium text-forest"
-                    >
-                      {lang}
-                    </span>
-                  ))}
-                  <span className="rounded-full border border-forest/10 bg-forest/5 px-5 py-2 text-[14px] font-medium text-forest/45">
+                  <span className="rounded-full border border-forest/15 bg-white px-5 py-2 text-[14px] font-medium text-forest">
+                    English
+                  </span>
+                  <span className="rounded-full border border-forest/15 bg-white px-5 py-2 text-[14px] font-medium text-forest">
+                    हिंदी · coming soon
+                  </span>
+                  <span className="rounded-full border border-forest/10 bg-forest/5 px-5 py-2 text-[14px] font-medium text-forest/70">
                     + More coming
                   </span>
                 </div>
@@ -289,7 +294,7 @@ export default function AboutPage() {
         {/* TIMELINE */}
         <section className="reveal-section px-6 py-24 md:py-32">
           <div className="mx-auto max-w-[1400px]">
-            <div className="reveal-element text-[11px] font-medium uppercase tracking-[0.2em] text-forest/58">
+            <div className="reveal-element text-[11px] font-medium uppercase tracking-[0.2em] text-forest/70">
               // Build journey
             </div>
             <div className="mt-5 grid gap-12 md:grid-cols-[1fr_1fr] md:gap-16">
@@ -311,7 +316,7 @@ export default function AboutPage() {
                   className="reveal-element flex flex-col gap-3 border-b border-forest/15 py-6 md:flex-row md:items-start md:justify-between md:gap-10"
                 >
                   <div className="flex items-start gap-6">
-                    <span className="text-xs font-medium tracking-[0.15em] text-forest/45 md:pt-1">
+                    <span className="text-xs font-medium tracking-[0.15em] text-forest/70 md:pt-1">
                       0{idx + 1}
                     </span>
                     <div>
@@ -354,7 +359,7 @@ export default function AboutPage() {
                   Curious what we{" "}
                   <span className="font-serif italic font-normal">actually built?</span>
                 </h2>
-                <p className="mx-auto mt-4 max-w-md text-[15px] leading-7 text-forest/62">
+                <p className="mx-auto mt-4 max-w-md text-[15px] leading-7 text-forest/70">
                   From smart packing to AI travel chat — see every feature that makes Nomy the one app Indian travelers actually keep.
                 </p>
                 <a

@@ -24,13 +24,13 @@ export default function PageNav() {
   return (
     <header className="sticky top-0 z-50 border-b border-forest/10 bg-[#F4EFE6]/88 backdrop-blur">
       <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-5">
-        <Link href="/" className="flex items-center gap-1">
+        <Link href="/" className="flex items-center gap-2.5">
           <Image
-            src="/images/branding/logo-g.png"
+            src="/images/branding/nomy-logo.png"
             alt="Nomy"
             width={32}
             height={32}
-            className="h-12 w-12 rounded-full"
+            className="h-10 w-10 rounded-[12px] shadow-[0_2px_10px_rgba(5,48,95,0.14)]"
           />
           <span className="text-[22px] font-semibold tracking-tight text-forest">
             nomy

@@ -11,6 +11,7 @@ import {
   MapPinned,
   MessageSquare,
   Settings2,
+  Search,
   ShoppingBag,
   Sparkles,
   StickyNote,
@@ -21,22 +22,22 @@ import type { Metadata } from "next";
 import PageNav from "@/components/page-nav";
 import PageFooter from "@/components/page-footer";
 import SmoothScroll from "@/components/smooth-scroll";
-import { APP_VERSION, APK_URL, whatsNew } from "@/lib/data";
+import { APP_VERSION, APK_URL, WHATS_NEW_VERSION, whatsNew } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Features — Nomy",
   description:
-    "Smart packing, AI travel chat, nearby gems, trip tools — everything Nomy does for your India trips."
+    "Smart packing, day-by-day plans, journeys and tickets, trip reminders, Nomy AI and trip tools — everything Nomy does for your India trips."
 };
 
 const coreFeatures = [
   {
     label: "SMART PACKING",
-    title: "A weather-aware packing list in 30 seconds.",
+    title: "A weather-aware packing list in seconds.",
     description:
-      "Enter destination and dates. Nomy reasons over season, trip type, and duration to build a list that's actually yours.",
-    stat: "30s",
-    statLabel: "average generation time",
+      "Enter destination, dates and who's going. Nomy reasons over season, trip type and length to build a list that's actually yours.",
+    stat: "5",
+    statLabel: "kinds of group, solo to work",
     icon: Backpack,
     image:
       "https://images.unsplash.com/photo-1596402184320-417e7178b2cd?auto=format&fit=crop&w=1200&q=80"
@@ -45,20 +46,20 @@ const coreFeatures = [
     label: "AI TRAVEL CHAT",
     title: "Ask any trip question. Get real answers.",
     description:
-      "GPT-4o-mini grounded in destination context, weather, and your saved places. Not a generic chatbot.",
-    stat: "GPT-4o",
-    statLabel: "context-aware model",
+      "Nomy AI reads your trips, your tickets, the weather and the area you're in. Not a generic chatbot.",
+    stat: "Your trip",
+    statLabel: "is the context",
     icon: Sparkles,
     image:
       "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1200&q=80"
   },
   {
-    label: "NEARBY DISCOVERY",
-    title: "Hidden gems locals actually visit.",
+    label: "JOURNEYS & TICKETS",
+    title: "Your train and flight, one tap away.",
     description:
-      "Google Places powered discovery restaurants, stays, landmarks filtered by where you are and what you need.",
-    stat: "30+",
-    statLabel: "curated destinations",
+      "Add each leg once — PNR, coach, seat, times — and attach the ticket. Nomy reminds you the night before, before you leave and before you arrive.",
+    stat: "3",
+    statLabel: "travel-day reminders per leg",
     icon: Compass,
     image:
       "https://images.unsplash.com/photo-1549880338-65ddcdfd017b?auto=format&fit=crop&w=1200&q=80"
@@ -89,7 +90,7 @@ const howItWorks = [
     icon: Backpack,
     title: "Generate a smart packing list",
     text:
-      "In 30 seconds you get a weather-aware list tuned to trip duration, style, and destination. Edit freely Nomy remembers your preferences."
+      "In seconds you get a weather-aware list tuned to trip length, destination and who's going. Tick items as you pack, add your own anytime."
   },
   {
     step: "03",
@@ -101,9 +102,9 @@ const howItWorks = [
   {
     step: "04",
     icon: Compass,
-    title: "Explore nearby, arrive prepared",
+    title: "Travel with it, not just plan",
     text:
-      "Nearby discovery, saved places, offline trips Nomy stays useful at the airport, on the train, and out in the field."
+      "Your ticket one tap from Home, reminders on travel days, and packing that works offline — Nomy stays useful at the station, on the train and out in the field."
   }
 ];
 
@@ -121,7 +122,7 @@ const toolFeatures = [
   {
     icon: CheckSquare,
     title: "Pre-Trip Checklist",
-    text: "AI-generated checklist book stays, notify bank, download offline maps. Add your own items anytime."
+    text: "An AI-made checklist for before you go — book stays, tell your bank, print ID copies. Add your own items anytime."
   },
   {
     icon: StickyNote,
@@ -139,9 +140,14 @@ const toolFeatures = [
     text: "Packing lists and saved trips work without network. Built for real India travel trains, hills, remote zones."
   },
   {
+    icon: Search,
+    title: "Search Everything",
+    text: "One search bar on Home finds your trips, packing items, places and even settings — type \"dark mode\" or \"budget\" and go."
+  },
+  {
     icon: Settings2,
-    title: "Adaptive Preferences",
-    text: "Nomy remembers your preferences food, trip style, packing rules and applies them to every new trip."
+    title: "Trip Reminders",
+    text: "Three days before if you still have packing left, the evening before, and the morning of day one. Scheduled on your phone — no signal needed."
   }
 ];
 
@@ -154,7 +160,7 @@ export default function FeaturesPage() {
         {/* HERO */}
         <section className="reveal-section px-6 pb-20 pt-20 md:pb-28 md:pt-28">
         <div className="mx-auto max-w-[1400px]">
-          <div className="reveal-element text-[11px] font-medium uppercase tracking-[0.2em] text-forest/58">
+          <div className="reveal-element text-[11px] font-medium uppercase tracking-[0.2em] text-forest/70">
             // Features
           </div>
           <div className="mt-5 grid gap-12 md:grid-cols-[1fr_1fr] md:gap-16">
@@ -167,9 +173,9 @@ export default function FeaturesPage() {
             </h1>
             <div className="reveal-element">
               <p className="max-w-lg text-[15px] leading-7 text-forest/74">
-                From packing to discovery to real-time travel answers Nomy
-                ships a full toolkit for Indian travelers, in a single calm
-                flow.
+                From the packing list to the train ticket to answers about your
+                own trip — Nomy is a full toolkit for Indian travellers, in one
+                calm flow.
               </p>
               {/* <div className="mt-6 flex flex-wrap gap-3"> */}
               <div className="mt-6">
@@ -193,16 +199,16 @@ export default function FeaturesPage() {
 
           <div className="reveal-element mt-14 grid grid-cols-2 gap-10 border-t border-forest/15 pt-10 md:grid-cols-4">
             {[
-              { n: "11", label: "Core features" },
-              { n: "30s", label: "Packing list" },
-              { n: "30+", label: "Destinations" },
-              { n: "Free", label: "Core always" }
+              { n: "30", label: "Curated destinations" },
+              { n: "150+", label: "Hand-picked places" },
+              { n: "3", label: "Travel-day reminders" },
+              { n: "Free", label: "Core features" }
             ].map((s) => (
               <div key={s.label}>
                 <div className="font-semibold text-[36px] leading-none tracking-tight text-forest">
                   {s.n}
                 </div>
-                <p className="mt-3 text-[13px] text-forest/62">{s.label}</p>
+                <p className="mt-3 text-[13px] text-forest/70">{s.label}</p>
               </div>
             ))}
           </div>
@@ -216,21 +222,24 @@ export default function FeaturesPage() {
             {/* Header */}
             <div className="flex items-center mb-6">
               <span className="rounded-full bg-white/15 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.15em] text-white">
-                What's New · {APP_VERSION}
+                Coming in {WHATS_NEW_VERSION}
               </span>
             </div>
             {/* Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {whatsNew.map((item, idx) => (
                 <div
-                  key={item}
-                  className="rounded-[16px] bg-white/8 border border-white/10 px-4 py-4 flex flex-col gap-3"
+                  key={item.title}
+                  className="flex flex-col gap-3 rounded-[16px] border border-white/10 bg-white/8 px-5 py-5"
                 >
                   <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#F5C147]/20 text-[11px] font-bold text-[#F5C147]">
                     {idx + 1}
                   </span>
-                  <p className="text-[13px] leading-5 text-white/85">
-                    {item}
+                  <p className="text-[15px] font-semibold text-white">
+                    {item.title}
+                  </p>
+                  <p className="text-[13px] leading-5 text-white/80">
+                    {item.text}
                   </p>
                 </div>
               ))}
@@ -242,7 +251,7 @@ export default function FeaturesPage() {
       {/* CORE FEATURES */}
       <section className="reveal-section px-6 py-24 md:py-32">
         <div className="mx-auto max-w-[1400px]">
-          <div className="reveal-element text-[11px] font-medium uppercase tracking-[0.2em] text-forest/58">
+          <div className="reveal-element text-[11px] font-medium uppercase tracking-[0.2em] text-forest/70">
             // Core pillars of every trip
           </div>
           <div className="mt-5 grid gap-12 md:grid-cols-[1fr_1fr] md:gap-16">
@@ -252,7 +261,7 @@ export default function FeaturesPage() {
               <span className="font-serif italic font-normal">calm flow</span>
             </h2>
             <p className="reveal-element max-w-lg text-[15px] leading-7 text-forest/74">
-              The core of Nomy packing, discovery, AI chat, and itineraries works together so every action feeds the next.
+              The core of Nomy — packing, tickets, AI chat and itineraries — works together so every action feeds the next.
             </p>
           </div>
 
@@ -303,7 +312,7 @@ export default function FeaturesPage() {
       {/* NOMY AI */}
       <section id="nomy-ai" className="reveal-section bg-[#F0E9D9] px-6 py-24 md:py-32">
         <div className="mx-auto max-w-[1400px]">
-          <div className="reveal-element text-[11px] font-medium uppercase tracking-[0.2em] text-forest/58">
+          <div className="reveal-element text-[11px] font-medium uppercase tracking-[0.2em] text-forest/70">
             // Nomy AI
           </div>
 
@@ -316,9 +325,9 @@ export default function FeaturesPage() {
               </span>
             </h2>
             <p className="reveal-element max-w-lg text-[15px] leading-7 text-forest/74">
-              Nomy AI isn&apos;t a generic chatbot. It knows your destination,
-              the season, your trip duration, and your saved places — so every
-              answer is grounded in where you&apos;re actually going.
+              Nomy AI isn&apos;t a generic chatbot. It knows your trips, your
+              tickets, the season and the area you&apos;re in — so every answer
+              is about the trip you&apos;re actually taking.
             </p>
           </div>
 
@@ -337,7 +346,7 @@ export default function FeaturesPage() {
               />
               <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.15em] text-mint">
                 <Sparkles className="h-3 w-3" />
-                Powered by GPT-4o-mini
+                Nomy AI
               </span>
 
               <h3 className="mt-6 font-semibold text-[26px] leading-[1.1] tracking-tight md:text-[30px]">
@@ -353,10 +362,10 @@ export default function FeaturesPage() {
 
               <ul className="mt-8 space-y-3">
                 {[
-                  { label: "Destination aware", desc: "Knows your exact location and local context" },
+                  { label: "Location aware", desc: "Knows the area you're in, if you allow it" },
                   { label: "Season & weather smart", desc: "Answers change based on when you're travelling" },
                   { label: "Trip-length tuned", desc: "Shorter trips get tighter, focused advice" },
-                  { label: "Saved places integrated", desc: "Recommends based on what you've already bookmarked" },
+                  { label: "Reads your tickets", desc: "Your train, coach, seat and departure time" },
                 ].map((item) => (
                   <li key={item.label} className="flex items-start gap-3">
                     <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-mint" />
@@ -364,7 +373,7 @@ export default function FeaturesPage() {
                       <span className="text-[13px] font-semibold text-white">
                         {item.label}
                       </span>
-                      <span className="text-[13px] text-white/55"> — {item.desc}</span>
+                      <span className="text-[13px] text-white/75"> — {item.desc}</span>
                     </div>
                   </li>
                 ))}
@@ -375,7 +384,7 @@ export default function FeaturesPage() {
             <div className="reveal-element flex flex-col gap-3">
 
               {/* context pill */}
-              <div className="flex items-center gap-2 rounded-full border border-forest/12 bg-white px-4 py-2 text-[11px] font-medium text-forest/60 shadow-soft w-fit">
+              <div className="flex items-center gap-2 rounded-full border border-forest/12 bg-white px-4 py-2 text-[11px] font-medium text-forest/70 shadow-soft w-fit">
                 <span className="h-1.5 w-1.5 rounded-full bg-mint inline-block" />
                 Trip to Goa · 5 days · Dec 2026
               </div>
@@ -432,7 +441,7 @@ export default function FeaturesPage() {
           {/* stat strip */}
           <div className="reveal-element mt-10 grid grid-cols-3 gap-4 rounded-[20px] border border-forest/10 bg-white p-6 shadow-soft">
             {[
-              { n: "GPT-4o-mini", label: "Model — fast, accurate, affordable" },
+              { n: "Trip-aware", label: "Reads your trips, tickets and weather" },
               { n: "Free", label: "Daily chats — no paywall for core use" },
               { n: "India-first", label: "Answers grounded in Indian destinations" },
             ].map((s) => (
@@ -440,7 +449,7 @@ export default function FeaturesPage() {
                 <div className="font-semibold text-[22px] leading-none tracking-tight text-forest md:text-[26px]">
                   {s.n}
                 </div>
-                <p className="mt-2 text-[12px] text-forest/58">{s.label}</p>
+                <p className="mt-2 text-[12px] text-forest/70">{s.label}</p>
               </div>
             ))}
           </div>
@@ -448,9 +457,9 @@ export default function FeaturesPage() {
       </section>
 
       {/* HOW IT WORKS */}
-      <section className="reveal-section px-6 py-24 md:py-32">
+      <section id="how-it-works" className="reveal-section px-6 py-24 md:py-32">
         <div className="mx-auto max-w-[1400px]">
-          <div className="reveal-element text-[11px] font-medium uppercase tracking-[0.2em] text-forest/58">
+          <div className="reveal-element text-[11px] font-medium uppercase tracking-[0.2em] text-forest/70">
             // How it works
           </div>
           <div className="mt-5 grid gap-12 md:grid-cols-[1fr_1fr] md:gap-16">
@@ -480,7 +489,7 @@ export default function FeaturesPage() {
                     <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-forest/8 text-forest">
                       <Icon className="h-[22px] w-[22px]" />
                     </div>
-                    <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-forest/45">
+                    <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-forest/70">
                       {step.step}
                     </span>
                   </div>
@@ -500,7 +509,7 @@ export default function FeaturesPage() {
       {/* TRIP TOOLS */}
       <section className="reveal-section bg-[#F0E9D9] px-6 py-24 md:py-32">
         <div className="mx-auto max-w-[1400px]">
-          <div className="reveal-element text-[11px] font-medium uppercase tracking-[0.2em] text-forest/58">
+          <div className="reveal-element text-[11px] font-medium uppercase tracking-[0.2em] text-forest/70">
             // Trip tools
           </div>
           <div className="mt-5 grid gap-12 md:grid-cols-[1fr_1fr] md:gap-16">
@@ -545,7 +554,7 @@ export default function FeaturesPage() {
       {/* COMPARISON */}
       <section className="reveal-section px-6 py-24 md:py-32">
         <div className="mx-auto max-w-[1400px]">
-          <div className="reveal-element text-[11px] font-medium uppercase tracking-[0.2em] text-forest/58">
+          <div className="reveal-element text-[11px] font-medium uppercase tracking-[0.2em] text-forest/70">
             // The difference
           </div>
           <div className="mt-5 grid gap-12 md:grid-cols-[1fr_1fr] md:gap-16">
@@ -596,7 +605,7 @@ export default function FeaturesPage() {
                   "AI packing list built for your destination",
                   "Day-by-day itinerary in a single tap",
                   "AI chat for any travel question, anytime",
-                  "Nearby gems — real local recommendations",
+                  "Your tickets and travel-day reminders",
                   "Season & weather aware — no surprises"
                 ].map((item) => (
                   <li key={item} className="flex gap-3">
@@ -626,8 +635,8 @@ export default function FeaturesPage() {
                 See where these features{" "}
                 <span className="font-serif italic font-normal">take you</span>
               </h2>
-              <p className="mx-auto mt-4 max-w-md text-[15px] leading-7 text-forest/62">
-                Explore 30+ curated Indian destinations — each one AI-tuned with packing lists, local tips, and itineraries built for that exact place.
+              <p className="mx-auto mt-4 max-w-md text-[15px] leading-7 text-forest/70">
+                Explore 30 curated Indian destinations — each with its best places hand-picked, and packing tuned to its climate.
               </p>
               <a
                 href="/destinations"

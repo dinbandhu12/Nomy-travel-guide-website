@@ -1,22 +1,8 @@
 import {
   Backpack,
-  Brain,
-  CheckCircle2,
-  Clock,
   Compass,
-  Database,
-  Download,
-  Globe2,
-  Layers,
-  LineChart,
   MapPinned,
-  MessageSquare,
-  Mountain,
-  ShieldCheck,
   Sparkles,
-  Sun,
-  Umbrella,
-  Waves,
   WifiOff
 } from "lucide-react";
 
@@ -27,22 +13,33 @@ export const APP_VERSION = "v1.4.0";
 export const APK_URL =
   "https://github.com/dinbandhu12/nomy-app-releases/releases/download/v1.4.0/nomy-v1.4.0.apk";
 
-export const whatsNew = [
-  "Shopping lists for every trip",
-  "Sign in without losing your trips and saved places",
-  "Cleaner trip date picker",
-  "Edit Profile redesigned",
-  "Friendlier sign-in prompts for guests",
-  "New Home empty-state illustration",
-];
+export const WHATS_NEW_VERSION = "v1.6";
 
-export const destinationLogos = [
-  "Goa",
-  "Rajasthan",
-  "Kerala",
-  "Himachal",
-  "Ladakh",
-  "Mumbai"
+export const whatsNew = [
+  {
+    title: "Journeys & tickets",
+    text: "Add your train or flight once — PNR, coach, seat and times — and keep the ticket with it. It opens from Home in one tap."
+  },
+  {
+    title: "Travel-day reminders",
+    text: "A nudge the night before, before you leave and before you arrive. Scheduled on your phone, so they work without signal."
+  },
+  {
+    title: "A Home that knows your day",
+    text: "The weather card shows the real sky outside, and on a travel day your train sits right on Home."
+  },
+  {
+    title: "Packing by who's going",
+    text: "Solo, couple, friends, family or work — the list changes with the group and tells you what it was built for."
+  },
+  {
+    title: "Nomy AI reads your tickets",
+    text: "Ask \"when does my train leave?\" and get your train, coach and seat — not a search result."
+  },
+  {
+    title: "Search everything",
+    text: "Trips, packing items, places and settings, all from one search bar on Home."
+  }
 ];
 
 export const workflowFeatures = [
@@ -53,7 +50,7 @@ export const workflowFeatures = [
     title: "Deterministic logic for curated lists that follow real travel rules"
   },
   {
-    title: "Native tools for Maps, Places, Chat, and planning in one flow"
+    title: "Packing, plans, tickets and an AI that knows your trip — in one flow"
   }
 ];
 
@@ -62,28 +59,28 @@ export const useCases = [
     title: "Smart Packing",
     description:
       "Auto-curated lists built around destination, trip type, weather, and duration no manual entries.",
-    stat: "30s to a complete packing list",
+    stat: "Built for who's going",
     icon: Backpack
   },
   {
-    title: "Nearby Discovery",
+    title: "Journeys & Tickets",
     description:
-      "Real-time food spots, stays, and landmarks powered by Google Places always close to you.",
-    stat: "100+ curated destinations",
+      "Add your train or flight once — PNR, seat, times. Nomy reminds you the night before and on the day.",
+    stat: "Train and flight, in one place",
     icon: Compass
   },
   {
     title: "AI Travel Chat",
     description:
-      "Ask culture, safety, food, or timing questions get real contextual answers, not generic search.",
-    stat: "GPT-4o powered answers",
+      "Ask about food, safety, timing or your own train — Nomy AI knows your trips, tickets and the weather where you are.",
+    stat: "Knows your trip, not just the place",
     icon: Sparkles
   },
   {
     title: "Trip Planner",
     description:
-      "Active, upcoming, and future trips in one calm view. Stays, dates, and daily structure in sync.",
-    stat: "3 trip slots built-in",
+      "Every trip sorted by its dates — on now, coming up, later. Day-by-day plans you can edit.",
+    stat: "As many trips as you like",
     icon: MapPinned
   },
   {
@@ -110,7 +107,7 @@ export const realWorldCards = [
   },
   {
     label: "KERALA",
-    title: "Backwaters, food trails, and offline maps ready",
+    title: "Backwaters and food trails, packed for the humidity",
     image:
       "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1200&q=80"
   },
@@ -124,23 +121,23 @@ export const realWorldCards = [
 
 export const impactFeatures = [
   {
-    title: "AI workers plan autonomously",
-    text: "Nomy reasons over destination, season, and trip type to deliver ready-to-use packing and plans."
+    title: "Plans and packing, ready to use",
+    text: "Nomy reasons over destination, season, trip length and who's going to build a packing list and a day-by-day plan."
   },
   {
-    title: "Every trip builds context",
-    text: "Saved places, past chats, and curated destinations reinforce smarter future recommendations."
+    title: "Your trip, in one place",
+    text: "Dates, tickets, packing, budget, checklist and notes sit together — and Nomy AI can read all of it when you ask."
   },
   {
-    title: "Plans that flex with travel",
-    text: "Real-time changes, offline fallback, and adaptive suggestions keep the day moving calmly."
+    title: "Useful on the day",
+    text: "Reminders the night before and before you leave, your ticket one tap from Home, and packing that works offline."
   }
 ];
 
 export const impactStats = [
   {
     name: "Speed",
-    text: "Generate a complete packing list in under 30 seconds no manual entry, no friction."
+    text: "A full packing list and a day-by-day plan in seconds — no typing out lists, no friction."
   },
   {
     name: "Coverage",
@@ -155,80 +152,39 @@ export const impactStats = [
 export const faqs = [
   {
     q: "Is Nomy free?",
-    a: "Yes. Smart packing, trip planning, and nearby discovery are free forever. Premium unlocks unlimited AI chat and advanced tools."
+    a: "Yes. Packing, trip planning, tickets and reminders are free. Nomy AI is free with a daily limit; a premium plan with unlimited chat is planned."
   },
   {
     q: "Does it work without internet?",
-    a: "Packing lists and saved trips are fully accessible offline. AI features and nearby discovery require a connection."
+    a: "Your trips and packing lists work offline. Nomy AI, weather and the map need a connection."
   },
   {
     q: "Which destinations are supported?",
-    a: "Nomy works across all of India — Goa, Rajasthan, Kerala, Himachal, Ladakh, and beyond. Any destination with Google Places data works."
+    a: "Anywhere in India. 30 popular destinations come with their best places hand-picked; for anywhere else — a fort, a village, a forest — type the name or drop a pin on the map."
   },
   {
     q: "How does the AI know about my destination?",
-    a: "Nomy's AI uses your trip details, GPS location, season, and destination context to give relevant answers — not generic travel advice."
+    a: "Nomy AI reads your trips, your tickets, the weather and the area you're in, so answers are about your trip — not generic travel advice."
   },
   {
     q: "Is my data safe?",
-    a: "Yes. Nomy uses Firebase Auth and encrypted storage for chat history. Your data is never shared with third parties."
-  }
-];
-
-export const chatMessages = [
-  {
-    side: "left",
-    text: "Planning a 5-day trip to Goa with my family. What should I pack for early April?"
-  },
-  {
-    side: "right",
-    text: "Light cottons, sunscreen SPF 50+, rain jacket (pre-monsoon showers), and power bank Goa is 32°C with humid evenings."
-  },
-  {
-    side: "left",
-    text: "Any quiet beaches near Palolem that locals recommend?"
-  },
-  {
-    side: "right",
-    text: "Agonda and Patnem both 15 minutes away, calmer crowds, great for sunset. Want me to save them to your trip?"
+    a: "Your trips sync through Google Firebase, your AI chat history stays encrypted on your phone, and we never sell your data. The privacy policy lists exactly what goes where."
   }
 ];
 
 export const travelerCard = {
-  name: "Priya Nair",
-  role: "Traveler",
-  company: "Nomy User",
-  location: "Bengaluru → Goa",
-  trip: "April 14 — April 19",
+  name: "Goa · family trip",
+  role: "Train from Mumbai",
+  location: "Mumbai → Goa",
+  trip: "3 — 5 Dec",
   summary:
-    "Priya is planning a family beach trip. Nomy reads destination, dates, and weather to build a 30-second packing list and suggests nearby food spots throughout her stay."
+    "Your dates and who's going, your train (coach S4, seat 32, leaves 23:05), the 31 things still to pack, and the weather in Goa. So \"when should I leave for the station?\" gets an answer about your trip."
 };
 
 export const footerLinks = {
   Overview: ["Features", "Destinations", "How It Works", "Download"],
-  Company: ["About Us", "Contact", "Careers"],
+  Company: ["About Us", "Contact"],
   "News & Policies": ["Privacy Policy", "Terms of Service"],
   Social: ["Instagram", "Facebook", "LinkedIn", "Twitter"]
 };
 
-export const iconMap = {
-  Brain,
-  Layers,
-  Globe2,
-  Sun,
-  Umbrella,
-  Waves,
-  Mountain,
-  MessageSquare,
-  LineChart,
-  Database,
-  Clock,
-  CheckCircle2,
-  Download,
-  ShieldCheck,
-  Sparkles,
-  Compass,
-  Backpack,
-  MapPinned,
-  WifiOff
-};

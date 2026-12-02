@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Nomy — AI Travel Companion for India",
-    description: "Smart packing, AI travel chat, and offline maps. Built for Indian travelers. Free on Android.",
+    description: "Smart packing, trip plans, your train and flight tickets, and an AI that knows your trip. Built for Indian travellers. Free on Android.",
     images: ["/images/background/nomy-og.png"]
   }
 };

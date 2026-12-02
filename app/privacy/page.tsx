@@ -130,7 +130,7 @@ export default function PrivacyPage() {
         {/* HERO */}
         <section className="reveal-section px-6 pb-20 pt-20 md:pb-28 md:pt-28">
           <div className="mx-auto max-w-[1400px]">
-            <div className="reveal-element text-[11px] font-medium uppercase tracking-[0.2em] text-forest/58">
+            <div className="reveal-element text-[11px] font-medium uppercase tracking-[0.2em] text-forest/70">
               // Legal
             </div>
             <div className="mt-5 grid gap-12 md:grid-cols-[1fr_1fr] md:gap-16">
@@ -140,7 +140,7 @@ export default function PrivacyPage() {
                 <span className="font-serif italic font-normal">policy</span>
               </h1>
               <div className="reveal-element">
-                <p className="text-[12px] font-medium uppercase tracking-[0.15em] text-forest/55">
+                <p className="text-[12px] font-medium uppercase tracking-[0.15em] text-forest/70">
                   Effective date · December 2, 2026
                 </p>
                 <p className="mt-5 max-w-lg text-[15px] leading-7 text-forest/74">
@@ -163,7 +163,7 @@ export default function PrivacyPage() {
                   className="reveal-element grid gap-6 border-b border-forest/15 py-10 md:grid-cols-[1fr_2fr] md:gap-16 md:py-12"
                 >
                 <div className="flex items-start gap-4">
-                  <span className="text-xs font-medium tracking-[0.15em] text-forest/45 md:pt-1">
+                  <span className="text-xs font-medium tracking-[0.15em] text-forest/70 md:pt-1">
                     {String(idx + 1).padStart(2, "0")}
                   </span>
                   <h2 className="font-semibold text-[22px] leading-tight tracking-tight text-forest">

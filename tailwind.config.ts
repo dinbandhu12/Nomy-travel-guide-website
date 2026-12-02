@@ -13,15 +13,17 @@ const config: Config = {
         serif: ["var(--font-serif)", "Georgia", "serif"]
       },
       colors: {
-        forest: "#003D2E",
-        mint: "#3DDBC8",
-        "mint-deep": "#1EAD96",
+        // Named "forest" from the first green design; it is the Nomy navy
+        // (#05305F, sampled from the app icon) since 2026-12-02.
+        forest: "#05305F",
+        mint: "#7CC7F2",
+        "mint-deep": "#2F8FD8",
         light: "#F5EAD8",
         cream: "#FBF7F0",
         sand: "#EEE0C8",
         sky: "#E3F2F9",
         border: "#D6C9B6",
-        ink: "#0F1A16"
+        ink: "#0B1626"
       },
       borderRadius: {
         shell: "32px",

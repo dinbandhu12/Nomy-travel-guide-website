@@ -32,17 +32,16 @@ import {
   APP_VERSION,
   APK_URL,
   faqs,
-  footerLinks,
   impactFeatures,
   impactStats,
   navItems,
   realWorldCards,
   travelerCard,
   useCases,
-  whatsNew,
   workflowFeatures
 } from "@/lib/data";
 import { cn } from "@/lib/utils";
+import PageFooter from "@/components/page-footer";
 import { ScrollTrigger, setupGsap } from "@/lib/gsap";
 
 export default function HomePage() {
@@ -103,13 +102,13 @@ export default function HomePage() {
         )}
       >
         <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-5">
-          <Link href="/" className="flex items-center gap-1">
+          <Link href="/" className="flex items-center gap-2.5">
             <Image
-              src="/images/branding/logo-g.png"
+              src="/images/branding/nomy-logo.png"
               alt="Nomy"
               width={32}
               height={32}
-              className="h-12 w-12 rounded-full"
+              className="h-10 w-10 rounded-[12px] shadow-[0_2px_10px_rgba(5,48,95,0.14)]"
             />
             <span className="text-[22px] font-semibold tracking-tight text-forest">
               nomy
@@ -202,7 +201,7 @@ export default function HomePage() {
         {/* SECTION 1 — WORKFLOW BUILDER */}
         <section className="section-block px-6 py-24 md:py-32">
           <div className="mx-auto max-w-[1400px]">
-            <div className="reveal-element text-[11px] font-medium uppercase tracking-[0.2em] text-forest/58">
+            <div className="reveal-element text-[11px] font-medium uppercase tracking-[0.2em] text-forest/70">
               // Nomy App
             </div>
             <div className="mt-5 grid gap-12 md:grid-cols-[1fr_1fr] md:gap-16">
@@ -224,9 +223,9 @@ export default function HomePage() {
               </div>
               <div className="reveal-element">
                 <p className="max-w-lg text-[15px] leading-7 text-forest/74">
-                  Travelers across India use Nomy to plan trips, pack smart,
-                  reason over destinations, and discover the places that
-                  actually matter in a single calm flow.
+                  Nomy plans the trip, builds the packing list, keeps your
+                  train and flight details, and answers questions about your
+                  own trip in one calm flow.
                 </p>
                 <div className="mt-10 space-y-0 border-t border-forest/15">
                   {workflowFeatures.map((item, idx) => (
@@ -239,7 +238,7 @@ export default function HomePage() {
                       <p className="max-w-sm text-[15px] leading-6 text-forest/82">
                         {item.title}
                       </p>
-                      <span className="text-xs font-medium tracking-[0.15em] text-forest/45">
+                      <span className="text-xs font-medium tracking-[0.15em] text-forest/70">
                         0{idx + 1}
                       </span>
                     </div>
@@ -253,7 +252,7 @@ export default function HomePage() {
         {/* SECTION 2 — COMMON USE CASES */}
         <section className="section-block px-6 pb-24 md:pb-32">
           <div className="mx-auto max-w-[1400px]">
-            <div className="reveal-element text-[11px] font-medium uppercase tracking-[0.2em] text-forest/58">
+            <div className="reveal-element text-[11px] font-medium uppercase tracking-[0.2em] text-forest/70">
               // Common use cases across every trip
             </div>
 
@@ -263,7 +262,7 @@ export default function HomePage() {
                 return (
                   <div
                     key={item.title}
-                    className="reveal-element flex flex-col rounded-[20px] border border-forest/10 bg-[#F9F4EA] p-6 shadow-[0_1px_0_rgba(0,61,46,0.04)]"
+                    className="reveal-element flex flex-col rounded-[20px] border border-forest/10 bg-[#F9F4EA] p-6 shadow-[0_1px_0_rgba(5,48,95,0.04)]"
                   >
                     <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-forest/8 text-forest">
                       <Icon className="h-[18px] w-[18px]" />
@@ -289,28 +288,29 @@ export default function HomePage() {
         {/* SECTION 3 — CONTINUOUSLY TEST (ANALYTICS PREVIEW) */}
         <section id="features" className="section-block px-6 py-24 md:py-32">
           <div className="mx-auto max-w-[1400px]">
-            <div className="reveal-element text-[11px] font-medium uppercase tracking-[0.2em] text-forest/58">
-              // Continuous learning
+            <div className="reveal-element text-[11px] font-medium uppercase tracking-[0.2em] text-forest/70">
+              // Built around your trip
             </div>
             <div className="mt-5 grid gap-12 md:grid-cols-[1fr_1fr] md:gap-16">
               <h2 className="reveal-element font-semibold text-[40px] leading-[1.05] tracking-[-0.03em] text-forest md:text-[56px]">
-                Continuously refine
+                Packed for
                 <br />
                 <span className="font-serif italic font-normal">
-                  every trip
+                  who&apos;s going
                 </span>
               </h2>
               <div className="reveal-element">
                 <p className="max-w-lg text-[15px] leading-7 text-forest/74">
-                  Nomy learns from every trip you plan destinations saved,
-                  packing choices, and chat history all shape smarter
-                  recommendations for your next journey.
+                  Nomy builds each packing list from your destination, the
+                  season, how many days you have and who&apos;s going: solo,
+                  a couple, friends, family or work. Then it keeps your
+                  progress, item by item.
                 </p>
                 <a
                   href="/features"
                   className="button-pill mt-6 inline-flex items-center gap-2 rounded-full border border-forest/18 bg-white px-5 py-2.5 text-sm font-medium text-forest"
                 >
-                  Learn more about trip intelligence
+                  See how packing works
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
               </div>
@@ -329,23 +329,40 @@ export default function HomePage() {
                   <div className="flex items-center justify-between border-b border-forest/10 pb-3 text-[13px]">
                     <div className="flex items-center gap-2 font-medium text-forest">
                       <span className="h-2 w-2 rounded-full bg-mint" />
-                      Nomy · Trip Intelligence
+                      Goa · Packing list
                     </div>
-                    <span className="text-forest/60">April 2026</span>
+                    <span className="text-forest/70">3 – 5 Dec</span>
                   </div>
                   <div className="mt-5">
-                    <p className="text-[11px] font-medium uppercase tracking-[0.15em] text-forest/58">
-                      Trip Insights
+                    <p className="text-[11px] font-medium uppercase tracking-[0.15em] text-forest/70">
+                      Built for 3 days · Beach · Family
                     </p>
                     <p className="mt-2 text-[22px] font-semibold tracking-tight text-forest">
-                      Packing accuracy: 94%
-                    </p>
-                    <p className="mt-1 text-[13px] font-medium text-forest/70">
-                      +12% vs. manual lists
+                      18 of 49 packed
                     </p>
                   </div>
-                  <div className="mt-6 h-32 w-full">
-                    <MiniChart />
+                  <div className="mt-5 space-y-3">
+                    {[
+                      { name: "Clothes", done: 8, total: 16 },
+                      { name: "Toiletries", done: 4, total: 11 },
+                      { name: "Electronics", done: 3, total: 9 },
+                      { name: "Documents", done: 3, total: 13 }
+                    ].map((c) => (
+                      <div key={c.name}>
+                        <div className="flex items-center justify-between text-[12.5px]">
+                          <span className="text-forest/80">{c.name}</span>
+                          <span className="text-forest/70">
+                            {c.done}/{c.total}
+                          </span>
+                        </div>
+                        <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-forest/10">
+                          <div
+                            className="h-full rounded-full bg-forest"
+                            style={{ width: `${(c.done / c.total) * 100}%` }}
+                          />
+                        </div>
+                      </div>
+                    ))}
                   </div>
                   <div className="mt-5 flex items-start gap-3 rounded-xl bg-[#F4EFE6] p-4">
                     <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-forest text-mint">
@@ -353,11 +370,11 @@ export default function HomePage() {
                     </div>
                     <div>
                       <p className="text-[13px] font-semibold text-forest">
-                        Tip
+                        Reminder · tonight, 7 PM
                       </p>
                       <p className="mt-1 text-[12.5px] leading-5 text-forest/72">
-                        For Goa in April, travelers add 2 more items on average
-                        Nomy now suggests them by default.
+                        You leave for Goa tomorrow. 31 things are still to
+                        pack.
                       </p>
                     </div>
                   </div>
@@ -370,7 +387,7 @@ export default function HomePage() {
         {/* SECTION 4 — BUILT FOR REAL WORLD (2x2 grid) */}
         <section className="section-block px-6 pb-24 md:pb-32">
           <div className="mx-auto max-w-[1400px]">
-            <div className="reveal-element text-[11px] font-medium uppercase tracking-[0.2em] text-forest/58">
+            <div className="reveal-element text-[11px] font-medium uppercase tracking-[0.2em] text-forest/70">
               // Real trips across India
             </div>
             <div className="mt-5 grid gap-12 md:grid-cols-[1fr_1fr] md:gap-16">
@@ -411,7 +428,7 @@ export default function HomePage() {
                       {card.title}
                     </h3>
                     <a
-                      href="#download"
+                      href="/destinations"
                       className="mt-4 inline-flex items-center gap-1 text-[13px] font-medium text-white/90 transition hover:text-white"
                     >
                       Learn more <ArrowUpRight className="h-3.5 w-3.5" />
@@ -426,7 +443,7 @@ export default function HomePage() {
         {/* SECTION 5 — FUEL DECISION INTELLIGENCE (chat + profile) */}
         <section className="section-block px-6 pb-24 md:pb-32">
           <div className="mx-auto max-w-[1400px]">
-            <div className="reveal-element text-[11px] font-medium uppercase tracking-[0.2em] text-forest/58">
+            <div className="reveal-element text-[11px] font-medium uppercase tracking-[0.2em] text-forest/70">
               // Contextual travel intelligence
             </div>
             <div className="mt-5 grid gap-12 md:grid-cols-[1fr_1fr] md:gap-16">
@@ -439,9 +456,9 @@ export default function HomePage() {
               </h2>
               <div className="reveal-element">
                 <p className="max-w-lg text-[15px] leading-7 text-forest/74">
-                  Nomy combines destination context, past trips, weather, and
-                  saved places to give you answers that feel personal not
-                  generic search results.
+                  Nomy AI reads your trips, your tickets, the weather and the
+                  area you&apos;re in, so &ldquo;when does my train leave?&rdquo;
+                  gets your train, not a search result.
                 </p>
                 <a
                   href="/features#nomy-ai"
@@ -467,34 +484,34 @@ export default function HomePage() {
                     <div className="rounded-[22px] bg-white/96 p-6 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.4)] backdrop-blur-md md:p-7">
                       <div className="flex items-center gap-4 border-b border-forest/10 pb-4">
                         <div className="flex h-12 w-12 items-center justify-center rounded-full bg-forest text-white">
-                          <span className="text-sm font-semibold">PN</span>
+                          <Sparkles className="h-5 w-5" />
                         </div>
                         <div>
                           <p className="text-[16px] font-semibold text-forest">
                             {travelerCard.name}
                           </p>
-                          <p className="text-[12px] text-forest/60">
+                          <p className="text-[12px] text-forest/70">
                             {travelerCard.role}
                           </p>
                         </div>
                       </div>
                       <div className="mt-5">
-                        <p className="text-[11px] font-medium uppercase tracking-[0.15em] text-forest/55">
-                          Trip Information
+                        <p className="text-[11px] font-medium uppercase tracking-[0.15em] text-forest/70">
+                          Your trip
                         </p>
                         <div className="mt-3 grid grid-cols-3 gap-4 text-[13px]">
                           <div>
-                            <p className="text-forest/55">Status</p>
-                            <p className="mt-1 font-medium text-forest">Active</p>
+                            <p className="text-forest/70">Status</p>
+                            <p className="mt-1 font-medium text-forest">Upcoming</p>
                           </div>
                           <div>
-                            <p className="text-forest/55">Route</p>
+                            <p className="text-forest/70">Route</p>
                             <p className="mt-1 font-medium text-forest">
                               {travelerCard.location}
                             </p>
                           </div>
                           <div>
-                            <p className="text-forest/55">Dates</p>
+                            <p className="text-forest/70">Dates</p>
                             <p className="mt-1 font-medium text-forest">
                               {travelerCard.trip}
                             </p>
@@ -502,8 +519,8 @@ export default function HomePage() {
                         </div>
                       </div>
                       <div className="mt-5 rounded-xl bg-[#F4EFE6] p-4">
-                        <p className="text-[11px] font-medium uppercase tracking-[0.15em] text-forest/55">
-                          Summary
+                        <p className="text-[11px] font-medium uppercase tracking-[0.15em] text-forest/70">
+                          What Nomy AI knows when you ask
                         </p>
                         <p className="mt-2 text-[13px] leading-6 text-forest/82">
                           {travelerCard.summary}
@@ -531,7 +548,7 @@ export default function HomePage() {
         {/* SECTION 6 — PROACTIVE OPERATIONS (left features, right illustration) */}
         <section className="section-block bg-[#F0E9D9] px-6 py-24 md:py-32">
           <div className="mx-auto max-w-[1400px]">
-            <div className="reveal-element text-[11px] font-medium uppercase tracking-[0.2em] text-forest/58">
+            <div className="reveal-element text-[11px] font-medium uppercase tracking-[0.2em] text-forest/70">
               // The new travel model
             </div>
             <div className="mt-5 grid gap-12 md:grid-cols-[1fr_1fr] md:items-end md:gap-16">
@@ -543,9 +560,8 @@ export default function HomePage() {
                 </span>
               </h2>
               <p className="reveal-element max-w-lg text-[15px] leading-7 text-forest/74">
-                One intelligent travel system that delivers consistently useful
-                outcomes plans, packing, discovery, and real-time answers all
-                working together.
+                Plans, packing, tickets and answers working together, with a
+                reminder the night before and another before you leave.
               </p>
             </div>
 
@@ -572,7 +588,7 @@ export default function HomePage() {
                           {item.text}
                         </p>
                       </div>
-                      <span className="text-xs font-medium tracking-[0.15em] text-forest/45 md:pt-1">
+                      <span className="text-xs font-medium tracking-[0.15em] text-forest/70 md:pt-1">
                         0{idx + 1}
                       </span>
                     </div>
@@ -590,7 +606,7 @@ export default function HomePage() {
         {/* SECTION 7 — DESIGNED FOR SCALE */}
         <section className="section-block px-6 py-24 md:py-32">
           <div className="mx-auto max-w-[1400px]">
-            <div className="reveal-element text-[11px] font-medium uppercase tracking-[0.2em] text-forest/58">
+            <div className="reveal-element text-[11px] font-medium uppercase tracking-[0.2em] text-forest/70">
               // Reliable infrastructure
             </div>
             <div className="mt-5 grid gap-12 md:grid-cols-[1fr_1fr] md:gap-16">
@@ -602,9 +618,9 @@ export default function HomePage() {
                 </span>
               </h2>
               <p className="reveal-element max-w-lg text-[15px] leading-7 text-forest/74">
-                Nomy is built on top of a resilient infrastructure Firebase
-                sync, offline caching, Google Places, and OpenAI to deliver
-                consistently fast, personalized trips.
+                Your trips sync through Google Firebase and stay on your phone
+                for offline use. Reminders are scheduled on the device, so they
+                arrive even without signal.
               </p>
             </div>
 
@@ -613,33 +629,34 @@ export default function HomePage() {
                 <div className="flex items-center justify-between border-b border-forest/10 pb-5">
                   <div className="flex items-center gap-2.5 text-[14px] font-medium text-forest">
                     <BarChart3 className="h-[18px] w-[18px]" />
-                    Packing Performance
+                    Trip tools
                   </div>
-                  <span className="text-[12px] text-forest/50">
-                    Last 7 trips
-                  </span>
+                  <span className="text-[12px] text-forest/70">Goa</span>
                 </div>
-                <div className="mt-8 flex flex-1 items-end justify-between gap-3 pb-2">
-                  {[42, 72, 58, 94, 85, 63, 88].map((h, i) => (
+                <div className="mt-6 flex-1 space-y-3">
+                  {[
+                    { label: "Budget", value: "₹12,400 of ₹20,000" },
+                    { label: "Checklist", value: "6 of 9 done" },
+                    { label: "Notes", value: "Hotel check-in code" },
+                    { label: "Shopping list", value: "Sunscreen, snacks" }
+                  ].map((row) => (
                     <div
-                      key={i}
-                      className="flex flex-1 flex-col items-center gap-2"
+                      key={row.label}
+                      className="flex items-center justify-between rounded-xl bg-[#F4EFE6] px-4 py-3.5 text-[13.5px]"
                     >
-                      <div
-                        className="w-full rounded-md bg-gradient-to-t from-forest to-mint"
-                        style={{ height: `${h * 2.2}px` }}
-                      />
-                      <span className="text-[11px] text-forest/55">
-                        T{i + 1}
+                      <span className="text-forest/70">{row.label}</span>
+                      <span className="font-medium text-forest">
+                        {row.value}
                       </span>
                     </div>
                   ))}
                 </div>
-                <div className="mt-8 flex items-center justify-between border-t border-forest/10 pt-5 text-[13px] text-forest/68">
-                  <span>Goa</span>
-                  <span>Accuracy avg</span>
-                  <span className="text-[15px] font-semibold text-forest">
-                    94%
+                <div className="mt-6 flex items-center gap-3 rounded-xl border border-forest/10 px-4 py-3.5 text-[13px]">
+                  <div className="flex h-6 w-6 items-center justify-center rounded-full bg-mint/40 text-forest">
+                    <Check className="h-3.5 w-3.5" />
+                  </div>
+                  <span className="text-forest/78">
+                    Everything for one trip, in one place
                   </span>
                 </div>
               </div>
@@ -650,20 +667,20 @@ export default function HomePage() {
                     <Settings2 className="h-[18px] w-[18px]" />
                     Trip Preferences
                   </div>
-                  <span className="text-[12px] text-forest/50">Live</span>
+                  <span className="text-[12px] text-forest/70">Goa</span>
                 </div>
                 <div className="mt-6 flex-1 space-y-3">
                   {[
                     { label: "Trip type", value: "Beach · Family" },
                     { label: "Duration", value: "5 days" },
                     { label: "Weather", value: "32°C · Humid" },
-                    { label: "Offline mode", value: "Enabled" }
+                    { label: "Going with", value: "Family" }
                   ].map((row) => (
                     <div
                       key={row.label}
                       className="flex items-center justify-between rounded-xl bg-[#F4EFE6] px-4 py-3.5 text-[13.5px]"
                     >
-                      <span className="text-forest/62">{row.label}</span>
+                      <span className="text-forest/70">{row.label}</span>
                       <span className="font-medium text-forest">
                         {row.value}
                       </span>
@@ -686,7 +703,7 @@ export default function HomePage() {
         {/* SECTION 8 — OPTIMIZED FOR IMPACT */}
         <section className="section-block px-6 pb-24 md:pb-32">
           <div className="mx-auto max-w-[1400px]">
-            <div className="reveal-element text-[11px] font-medium uppercase tracking-[0.2em] text-forest/58">
+            <div className="reveal-element text-[11px] font-medium uppercase tracking-[0.2em] text-forest/70">
               // Traveler success
             </div>
             <div className="mt-5 grid gap-12 md:grid-cols-[1fr_1fr] md:gap-16">
@@ -722,7 +739,7 @@ export default function HomePage() {
         {/* FAQ */}
         <section className="section-block px-6 pb-24 md:pb-32">
           <div className="mx-auto max-w-[1400px]">
-            <div className="reveal-element text-[11px] font-medium uppercase tracking-[0.2em] text-forest/58">
+            <div className="reveal-element text-[11px] font-medium uppercase tracking-[0.2em] text-forest/70">
               // Common questions
             </div>
             <div className="mt-5 grid gap-12 md:grid-cols-[1fr_1fr] md:gap-16">
@@ -755,7 +772,7 @@ export default function HomePage() {
                   </span>
                 </h2>
                 <a
-                  href="https://github.com/dinbandhu12/nomy-app-releases/releases/download/v1.4.0/nomy-v1.4.0.apk"
+                  href={APK_URL}
                   className="button-pill mt-8 inline-flex items-center gap-2 rounded-full bg-forest px-6 py-3 text-sm font-medium text-white"
                 >
                   <Download className="h-4 w-4" />
@@ -767,70 +784,7 @@ export default function HomePage() {
         </section>
       </main>
 
-      {/* FOOTER */}
-      <footer className="bg-[#F4EFE6] px-6 pb-10">
-        <div className="mx-auto max-w-[1400px]">
-          <div className="grid gap-10 border-t border-forest/15 pt-12 md:grid-cols-[1.2fr_repeat(4,1fr)]">
-            <div>
-              <div className="flex items-center gap-1">
-                <Image
-                  src="/images/branding/logo.png"
-                  alt="Nomy"
-                  width={32}
-                  height={32}
-                  className="h-12 w-12 rounded-full"
-                />
-                <span className="text-[22px] font-semibold tracking-tight text-forest">
-                  nomy
-                </span>
-              </div>
-              <p className="mt-4 max-w-xs text-[13px] leading-6 text-forest/62">
-                Your AI travel companion for India. <br /> Travel light. Travel smart.
-              </p>
-            </div>
-            {Object.entries(footerLinks).map(([label, links]) => (
-              <div key={label}>
-                <p className="text-[12px] font-medium uppercase tracking-[0.15em] text-forest/58">
-                  {label}
-                </p>
-                <div className="mt-5 space-y-3">
-                  {links.map((link) => {
-                    const href =
-                      link === "Privacy Policy"
-                        ? "/privacy"
-                        : link === "Terms of Service"
-                        ? "/terms"
-                        : link === "Contact"
-                        ? "/contact"
-                        : link === "Features"
-                        ? "/features"
-                        : link === "Destinations"
-                        ? "/destinations"
-                        : link === "About Us"
-                        ? "/about"
-                        : link === "Download"
-                        ? APK_URL
-                        : "#";
-                    return (
-                      <a
-                        key={link}
-                        href={href}
-                        className="block text-[13px] text-forest/72 transition hover:text-forest"
-                      >
-                        {link}
-                      </a>
-                    );
-                  })}
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="mt-12 flex flex-col items-start justify-between gap-2 border-t border-forest/15 pt-6 text-[12px] text-forest/55 md:flex-row md:items-center">
-            <span>© 2026 Nomy — Travel Light. Travel Smart.</span>
-            <span>Made with ♥ in India · Available free on Android</span>
-          </div>
-        </div>
-      </footer>
+      <PageFooter />
     </div>
   );
 }
@@ -899,38 +853,30 @@ const heroDestinations: HeroDestination[] = [
 
 const tagAccentMap: Record<HeroDestination["tagAccent"], string> = {
   white: "bg-white text-forest",
-  mint: "bg-[#DDEFE3] text-forest",
+  mint: "bg-[#DCEBF7] text-forest",
   amber: "bg-[#FBE7C2] text-[#7A4F0F]",
   violet: "bg-[#E5DEF7] text-[#4A398E]"
 };
-
-const brandLogos = [
-  { name: "MakeMyTrip", src: "/images/branding/makemytrip.png" },
-  { name: "Yatra", src: "/images/branding/yatra.png" },
-  { name: "EaseMyTrip", src: "/images/branding/easymytrip.png" },
-  { name: "ixigo", src: "/images/branding/ixigo.png" },
-  { name: "Cleartrip", src: "/images/branding/cleartrip.png" }
-];
 
 const heroStats = [
   {
     icon: Sparkles,
     title: "Personalized",
     sub: "for you",
-    bg: "bg-[#D8EDD9]",
-    iconColor: "text-[#1F8253]"
+    bg: "bg-[#DCEBF7]",
+    iconColor: "text-[#1F64B0]"
   },
   {
     icon: Zap,
-    title: "Real-time",
-    sub: "optimization",
+    title: "Travel-day",
+    sub: "reminders",
     bg: "bg-[#FBE7B5]",
     iconColor: "text-[#B8770D]"
   },
   {
     icon: Globe,
-    title: "Works",
-    sub: "everywhere",
+    title: "Any place",
+    sub: "in India",
     bg: "bg-[#E0DBF5]",
     iconColor: "text-[#5746B5]"
   },
@@ -1030,13 +976,10 @@ function HeroSection() {
             Download Free on Android — {APP_VERSION}
           </a>
 
-          <a
-            href="#download"
-            className="reveal-element button-pill mt-5 inline-flex items-center gap-2 rounded-full border border-forest/15 bg-white/80 px-4 py-2 text-[12.5px] font-medium text-forest shadow-[0_8px_24px_-12px_rgba(0,61,46,0.25)] backdrop-blur-sm"
-          >
+          <span className="reveal-element mt-5 inline-flex items-center gap-2 rounded-full border border-forest/15 bg-white/80 px-4 py-2 text-[12.5px] font-medium text-forest shadow-[0_8px_24px_-12px_rgba(5,48,95,0.25)] backdrop-blur-sm">
             <PlayStoreIcon className="h-4 w-4" />
-            Beta on Play Store — try it out
-          </a>
+            Coming soon to Google Play
+          </span>
 
           <div className="reveal-element mt-12 w-full flex justify-center">
             <a
@@ -1044,13 +987,13 @@ function HeroSection() {
               className="group inline-flex items-center gap-2 text-[12.5px] font-medium text-forest/80 hover:text-forest transition-colors"
             >
               <span className="text-[#F5C147]">✦</span>
-              <span>New app version {APP_VERSION} is released! Check what new! </span>
+              <span>Nomy v1.6 is on its way — see what&apos;s new</span>
               <span className="transition-transform group-hover:translate-x-1">→</span>
             </a>
           </div>
 
           {/* Stats row */}
-          <div className="reveal-element mt-14 grid w-full max-w-[820px] grid-cols-2 gap-3 rounded-[22px] border border-forest/10 bg-white/70 p-3 shadow-[0_18px_50px_-30px_rgba(0,61,46,0.18)] backdrop-blur-sm md:mt-[180px] md:grid-cols-4 md:gap-2 md:p-3">
+          <div className="reveal-element mt-14 grid w-full max-w-[820px] grid-cols-2 gap-3 rounded-[22px] border border-forest/10 bg-white/70 p-3 shadow-[0_18px_50px_-30px_rgba(5,48,95,0.18)] backdrop-blur-sm md:mt-[180px] md:grid-cols-4 md:gap-2 md:p-3">
             {heroStats.map((s) => {
               const Icon = s.icon;
               return (
@@ -1070,31 +1013,13 @@ function HeroSection() {
                     <p className="text-[13px] font-semibold text-forest">
                       {s.title}
                     </p>
-                    <p className="text-[12px] text-forest/60">{s.sub}</p>
+                    <p className="text-[12px] text-forest/70">{s.sub}</p>
                   </div>
                 </div>
               );
             })}
           </div>
 
-          {/* Trusted by */}
-          {/* <div className="reveal-element mt-8 w-full max-w-[920px] rounded-[22px] border border-forest/10 bg-white/65 px-6 py-6 shadow-[0_18px_50px_-30px_rgba(0,61,46,0.18)] backdrop-blur-sm">
-            <p className="text-center text-[10.5px] font-semibold uppercase tracking-[0.22em] text-forest/55">
-              Trusted by travelers in India
-            </p>
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-x-10 gap-y-5 md:gap-x-14">
-              {brandLogos.map((b) => (
-                <Image
-                  key={b.name}
-                  src={b.src}
-                  alt={b.name}
-                  width={120}
-                  height={32}
-                  className="h-7 w-auto object-contain opacity-75 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0 md:h-8"
-                />
-              ))}
-            </div>
-          </div> */}
         </div>
       </div>
     </section>
@@ -1105,7 +1030,7 @@ function DestinationCard({ data }: { data: HeroDestination }) {
   const Icon = data.tagIcon;
   return (
     <div className="relative">
-      <div className="overflow-hidden rounded-[22px] bg-white shadow-[0_30px_60px_-25px_rgba(0,61,46,0.35)]">
+      <div className="overflow-hidden rounded-[22px] bg-white shadow-[0_30px_60px_-25px_rgba(5,48,95,0.35)]">
         <div className="relative h-[200px] w-full">
           <img
             src={data.image}
@@ -1113,7 +1038,7 @@ function DestinationCard({ data }: { data: HeroDestination }) {
             className="absolute inset-0 h-full w-full object-cover"
           />
           <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[12px] font-medium text-forest shadow-sm">
-            <MapPin className="h-3.5 w-3.5 text-[#1F8253]" />
+            <MapPin className="h-3.5 w-3.5 text-[#1F64B0]" />
             {data.location}
           </span>
         </div>
@@ -1262,39 +1187,6 @@ function PlayStoreIcon({ className }: { className?: string }) {
   );
 }
 
-function MiniChart() {
-  return (
-    <svg viewBox="0 0 400 120" className="h-full w-full">
-      <defs>
-        <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#3DDBC8" stopOpacity="0.4" />
-          <stop offset="100%" stopColor="#3DDBC8" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      <path
-        d="M 0,80 L 50,70 L 100,74 L 150,50 L 200,56 L 250,40 L 300,30 L 350,24 L 400,18 L 400,120 L 0,120 Z"
-        fill="url(#chartGrad)"
-      />
-      <path
-        d="M 0,80 L 50,70 L 100,74 L 150,50 L 200,56 L 250,40 L 300,30 L 350,24 L 400,18"
-        fill="none"
-        stroke="#003D2E"
-        strokeWidth="2"
-      />
-      <path
-        d="M 0,95 L 50,88 L 100,92 L 150,78 L 200,82 L 250,68 L 300,64 L 350,56 L 400,50"
-        fill="none"
-        stroke="#3DDBC8"
-        strokeWidth="2"
-        strokeDasharray="4 4"
-      />
-      {[0, 50, 100, 150, 200, 250, 300, 350].map((x) => (
-        <circle key={x} cx={x} cy={80 - x * 0.15} r="3" fill="#003D2E" />
-      ))}
-    </svg>
-  );
-}
-
 function TripFlow() {
   const steps = [
     {
@@ -1307,22 +1199,22 @@ function TripFlow() {
     {
       icon: Backpack,
       label: "Smart Packing",
-      detail: "23 items generated in 30s",
+      detail: "49 items, built for a family beach trip",
       badge: "✓ Ready",
       badgeColor: "bg-mint/20 text-forest"
     },
     {
       icon: Bot,
       label: "AI Travel Chat",
-      detail: "Context-aware answers, live",
+      detail: "Knows your trips and tickets",
       badge: "● Online",
       badgeColor: "bg-forest/8 text-forest"
     },
     {
       icon: Compass,
-      label: "Nearby Discovery",
-      detail: "Food · Stays · Landmarks",
-      badge: "12 places",
+      label: "Journey",
+      detail: "Train · Coach S4 · Seat 32",
+      badge: "Tomorrow",
       badgeColor: "bg-amber-50 text-amber-700"
     },
     {
@@ -1336,11 +1228,11 @@ function TripFlow() {
 
   return (
     <div className="w-full max-w-[440px]">
-      <div className="overflow-hidden rounded-[22px] border border-forest/10 bg-white shadow-[0_20px_60px_-20px_rgba(0,61,46,0.18)]">
+      <div className="overflow-hidden rounded-[22px] border border-forest/10 bg-white shadow-[0_20px_60px_-20px_rgba(5,48,95,0.18)]">
         <div className="flex items-center justify-between border-b border-forest/10 bg-[#F9F4EA] px-5 py-4">
           <div>
             <p className="text-[13px] font-semibold text-forest">Goa · Family Trip</p>
-            <p className="text-[11px] text-forest/55">Apr 14 — Apr 19 · 5 days</p>
+            <p className="text-[11px] text-forest/70">3 Dec — 5 Dec · 3 days</p>
           </div>
           <span className="flex items-center gap-1.5 rounded-full bg-mint/25 px-3 py-1 text-[11px] font-medium text-forest">
             <span className="h-1.5 w-1.5 rounded-full bg-forest animate-pulse" />
@@ -1357,7 +1249,7 @@ function TripFlow() {
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="text-[13px] font-semibold text-forest">{step.label}</p>
-                  <p className="mt-0.5 truncate text-[11.5px] text-forest/55">{step.detail}</p>
+                  <p className="mt-0.5 truncate text-[11.5px] text-forest/70">{step.detail}</p>
                 </div>
                 <span className={`shrink-0 rounded-full px-2.5 py-1 text-[10.5px] font-medium ${step.badgeColor}`}>
                   {step.badge}
@@ -1368,7 +1260,7 @@ function TripFlow() {
         </div>
         <div className="border-t border-forest/10 bg-[#F9F4EA] px-5 py-3.5">
           <div className="flex items-center justify-between text-[12px]">
-            <span className="text-forest/55">Trip readiness</span>
+            <span className="text-forest/70">Trip readiness</span>
             <span className="font-semibold text-forest">100%</span>
           </div>
           <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-forest/10">
