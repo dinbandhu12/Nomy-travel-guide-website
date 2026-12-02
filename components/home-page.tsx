@@ -537,9 +537,9 @@ export default function HomePage() {
                     "linear-gradient(-120deg, #4a6ab9 0%, #9b6cb0 35%, #d9905f 75%, #e9b478 100%)"
                 }}
               >
-                <div className="grid items-center gap-8 px-8 py-10 md:grid-cols-2 md:gap-12 md:px-12 md:py-12">
+                <div className="grid items-center gap-12 px-6 py-14 md:grid-cols-2 md:gap-16 md:px-16 md:py-20 lg:px-24">
                   {/* Left — traveller profile card */}
-                  <div className="relative z-10 w-full">
+                  <div className="relative z-10 mx-auto w-full max-w-[520px]">
                     <div className="rounded-[22px] bg-white/96 p-6 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.4)] backdrop-blur-md md:p-7">
                       <div className="flex items-center gap-4 border-b border-forest/10 pb-4">
                         <div className="flex h-12 w-12 items-center justify-center rounded-full bg-forest text-white">
@@ -590,7 +590,7 @@ export default function HomePage() {
 
                   {/* Right — real chat screenshot */}
                   <div className="relative z-10 flex justify-center">
-                    <div className="w-full max-w-[300px] overflow-hidden rounded-[32px] border border-white/15 bg-[#0C0C0C] shadow-[0_40px_80px_-20px_rgba(0,0,0,0.5)]">
+                    <div className="w-full max-w-[300px] overflow-hidden rounded-[36px] border border-white/15 md:max-w-[340px] bg-[#0C0C0C] shadow-[0_40px_80px_-20px_rgba(0,0,0,0.5)]">
                       <Image
                         src="/images/app/chat-dark.png"
                         alt="Nomy AI answering what to carry on a sleeper train, with a follow-up question about adding items to the packing list"
