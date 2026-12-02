@@ -6,7 +6,7 @@ export default function PageFooter() {
   return (
     <footer className="bg-[#F4EFE6] px-6 pb-10">
       <div className="mx-auto max-w-[1400px]">
-        <div className="grid gap-10 border-t border-forest/15 pt-12 md:grid-cols-[1.2fr_repeat(4,1fr)]">
+        <div className="grid gap-10 border-t border-forest/15 pt-12 md:flex md:justify-between md:gap-12">
           <div>
             <div className="flex items-center gap-2.5">
               <Image
