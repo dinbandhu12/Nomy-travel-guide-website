@@ -13,65 +13,96 @@ const sections = [
   {
     title: "Information we collect",
     body:
-      "We collect only what is necessary to operate Nomy — basic profile information from Google Sign-in, the trip data you create, your device location when you use map, weather or nearby features, the messages you send to the AI assistant, and crash reports. You can also use Nomy as a guest, in which case no account is created and your data stays on your device until you choose to sign in.",
+      "We collect only what Nomy needs to work. Every Nomy user has an account — you sign in with Google or with your phone number — so your trips can be kept safe and synced.",
     list: [
-      "Google profile basics (name, email, avatar) when you sign in",
-      "Trip data — destinations, packing lists, itineraries, budgets, checklists and notes",
-      "Precise device location when you use maps, weather or nearby features",
-      "Messages you send to the Nomy AI assistant, and how many you send each day",
+      "Account basics — your name, and your email (Google sign-in) or phone number (phone sign-in)",
+      "Trip data you create — destinations, dates, who's travelling, packing lists, itineraries, budgets, checklists, notes, saved places and shopping lists",
+      "Journey details you enter — train or flight numbers, PNR, seat, times and the status you type in. Nomy does not fetch these from railways or airlines",
+      "Your device location, when you allow it",
+      "Messages you send to Nomy AI, and how many you send each day",
       "Crash reports and diagnostic data when the app fails"
+    ]
+  },
+  {
+    title: "What stays on your phone",
+    body:
+      "Some things never leave your device. We cannot see them, and uninstalling the app or deleting your account removes them.",
+    list: [
+      "Your Nomy AI chat history — stored on your phone in encrypted storage, not on our servers",
+      "Ticket files you attach (PDFs, photos) — Nomy keeps a copy inside the app on your phone; only the ticket details you typed are synced",
+      "A cached copy of your trips and packing lists, so they work offline",
+      "Trip reminders and travel-day notifications — scheduled on your phone, not sent from a server"
     ]
   },
   {
     title: "How we use your information",
     body:
-      "All data is used solely to operate and improve Nomy — syncing trips across devices, providing context-aware AI answers, showing nearby recommendations, and keeping the app stable. We do not profile you or build an advertising identity.",
+      "Your data is used only to run Nomy — syncing trips across your devices, answering your questions in Nomy AI, showing weather and places around you, reminding you about trips, and keeping the app stable. We do not profile you or build an advertising identity.",
     list: [
-      "Sync trips and packing lists across your devices",
-      "Provide AI travel assistance relevant to your destination",
-      "Show nearby places, weather and recommendations based on your location",
-      "Keep the app stable and fix issues as they arise"
+      "Sync your trips and lists across your devices",
+      "Give Nomy AI the context it needs to answer about your trip",
+      "Show weather and places based on where you are",
+      "Remind you before a trip and on travel days",
+      "Find and fix crashes"
     ]
   },
   {
     title: "Location, specifically",
     body:
-      "Nomy requests precise location because the Explore map, live weather and nearby-place features need it to be useful. You are asked for permission first, and the app works without it — you can still plan trips, pack and chat, you just lose the location-aware parts. Your coordinates are sent to our mapping, weather and geocoding providers at the moment you use those features so they can return a result. We never write your coordinates or a location history to our database; only the place name they resolve to is used in the moment and then discarded.",
+      "Nomy asks for location once, on a screen that explains why, the first time you open the app. Saying no is fine — you can still plan trips, pack and chat; you just lose local weather, the map's 'you are here' and location-aware answers. When a feature needs it, your coordinates are sent to the weather and map providers below so they can return a result. We never write your coordinates or a location history to our database.",
     list: [
-      "Permission is requested in context, never on first launch",
-      "Coordinates are used live, not logged or retained by us",
-      "You can revoke location access at any time in Android settings",
-      "Places you explicitly save are stored with their own coordinates — those are the place's, not yours"
+      "Asked once at first launch, with an explanation — and you can say no",
+      "Coordinates are used live, not stored by us",
+      "Nomy AI receives the name of your area (for example, a town), not your coordinates",
+      "You can turn location off at any time in Android settings",
+      "Places you choose to save keep their own coordinates — the place's, not yours"
     ]
+  },
+  {
+    title: "What Nomy AI sees",
+    body:
+      "To answer about your trip, each message you send to Nomy AI goes to our AI provider together with relevant context from your account. It does not include your name, email or phone number.",
+    list: [
+      "Your message and the recent conversation",
+      "Your trips — destinations, dates, who's going, packing progress and itinerary",
+      "Your journey details — train or flight number, PNR, seat and times",
+      "The name of your area, the local weather and nearby places, if location is on"
+    ]
+  },
+  {
+    title: "Voice input",
+    body:
+      "When you tap the microphone in Nomy AI, your speech is turned into text by your phone's built-in speech recognition service (on most Android phones this is Google's). The audio goes to that service, not to us; Nomy only receives the text, which you can edit before sending."
   },
   {
     title: "What we don't do",
     body:
-      "We avoid what most travel apps do not — no advertising, no data sales, no dark patterns, no opaque tracking.",
+      "No advertising, no data sales, no dark patterns, no hidden tracking.",
     list: [
-      "We do not sell your personal data to any third party",
-      "We do not use your data for advertising or tracking",
-      "We do not store your raw GPS location or location history",
-      "We do not share your trip content with other users",
-      "We do not collect payment information — core features are free"
+      "We do not sell your personal data to anyone",
+      "We do not use your data for advertising",
+      "We do not store your GPS location or a location history",
+      "We do not share your trips with other users",
+      "We do not collect payment information"
     ]
   },
   {
     title: "Third-party services",
     body:
-      "Nomy relies on a small set of third-party services to deliver core features. Each receives only what that feature needs, operates under its own privacy policy, and is never granted access beyond it. Some are outside India, so your data may be processed abroad.",
+      "Nomy uses a small set of services to deliver its features. Each receives only what its feature needs and works under its own privacy policy. Some are outside India, so your data may be processed abroad.",
     list: [
-      "Google (Firebase Auth, Cloud Firestore, Crashlytics, Maps and Places) — sign-in, cloud sync, crash reporting, maps and place search",
-      "Groq — powers the AI assistant; receives your message plus relevant trip, weather and location-name context",
-      "OpenWeatherMap — receives coordinates to return local weather",
-      "OpenStreetMap (Nominatim, Overpass) and Wikipedia — receive coordinates or place names to resolve place details",
-      "Unsplash — receives destination keywords to return background imagery"
+      "Google Firebase (Authentication, Cloud Firestore, Crashlytics) — sign-in, cloud sync of your trips, crash reports",
+      "Google Maps — the map you see in the app",
+      "Groq — runs Nomy AI; receives what is listed under 'What Nomy AI sees'",
+      "OpenWeatherMap — receives coordinates or a place name to return weather",
+      "OpenStreetMap (Nominatim, Overpass) and Wikipedia — receive coordinates or place names to find place names and details",
+      "Unsplash — receives destination names to return photos"
     ]
   },
   {
     title: "Data retention & deletion",
     body:
-      "Your data is kept only while your account is active. You can delete your account and all associated data at any time from Profile → Settings inside the app. Deletion removes your trips, itineraries, saved places, checklists, notes, budgets, AI usage records and feedback from our servers, clears the local copy on your device, and deletes your sign-in account itself. It is permanent and cannot be undone."
+      "Your data is kept while your account is active. You can delete your account at any time in the app: Settings → tap your profile → Delete Account. This removes your trips, journeys and ticket details, itineraries, packing lists, saved places, shopping lists, budgets, checklists, notes, AI usage records and feedback from our servers, clears the app's data on your phone, and deletes your sign-in account. It is permanent and cannot be undone."
   },
   {
     title: "Children",
@@ -81,12 +112,12 @@ const sections = [
   {
     title: "Your rights",
     body:
-      "You can access and correct your profile and trip data directly in the app, export nothing you did not create, and erase everything through in-app account deletion. If you would like a copy of your data, or have a grievance about how it has been handled, write to us at the address below and we will respond within 30 days."
+      "You can see and correct your profile and trip data directly in the app, and erase everything through in-app account deletion. If you would like a copy of your data, or have a grievance about how it has been handled, write to us at the address below and we will respond within 30 days."
   },
   {
     title: "Updates & contact",
     body:
-      "We may update this policy as the app evolves. The effective date at the top always reflects the latest version. For questions, data requests or deletion help, reach out through the contact page or email hello@nomy.app."
+      "We may update this policy as the app changes. The effective date at the top always shows the latest version. For questions, data requests or deletion help, reach out through the contact page or email hello@nomy.app."
   }
 ];
 
@@ -110,7 +141,7 @@ export default function PrivacyPage() {
               </h1>
               <div className="reveal-element">
                 <p className="text-[12px] font-medium uppercase tracking-[0.15em] text-forest/55">
-                  Effective date · August 1, 2026
+                  Effective date · December 2, 2026
                 </p>
                 <p className="mt-5 max-w-lg text-[15px] leading-7 text-forest/74">
                   Your privacy matters to us. This page explains what data Nomy
@@ -133,7 +164,7 @@ export default function PrivacyPage() {
                 >
                 <div className="flex items-start gap-4">
                   <span className="text-xs font-medium tracking-[0.15em] text-forest/45 md:pt-1">
-                    0{idx + 1}
+                    {String(idx + 1).padStart(2, "0")}
                   </span>
                   <h2 className="font-semibold text-[22px] leading-tight tracking-tight text-forest">
                     {section.title}

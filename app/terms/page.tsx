@@ -13,22 +13,27 @@ const sections = [
   {
     title: "Acceptance",
     body:
-      "By downloading or using Nomy, you agree to these Terms of Service. If you do not agree, please do not use the app. These terms apply to all users, including guests and registered accounts."
+      "By downloading or using Nomy, you agree to these Terms of Service. If you do not agree, please do not use the app. These terms apply to everyone who uses the app."
   },
   {
     title: "What Nomy is",
     body:
-      "Nomy is an AI-powered travel planning assistant built for Indian travelers. It provides smart packing lists, nearby place discovery, AI travel chat, trip itineraries, and travel tools. Nomy is not a booking platform it does not book flights, hotels, buses, or tickets on your behalf."
+      "Nomy is an AI-powered travel planning assistant built for Indian travelers. It provides packing lists, trip itineraries, a place to keep your train and flight details, trip reminders, an AI travel assistant, and trip tools such as budgets, checklists and notes. Nomy is not a booking platform — it does not book flights, hotels, buses, trains or tickets on your behalf."
   },
   {
     title: "AI responses",
     body:
-      "The AI assistant provides general travel advice. Responses may not always be accurate, current, or complete. Always verify important details prices, timings, permit requirements, and safety from official sources before traveling. We are not liable for any travel decisions based on AI-generated advice."
+      "The AI assistant provides general travel advice. Responses may not always be accurate, current, or complete. Always verify important details — prices, timings, permit requirements and safety — from official sources before travelling. We are not liable for any travel decisions based on AI-generated advice."
+  },
+  {
+    title: "Journey details and reminders",
+    body:
+      "Train and flight details in Nomy — PNR, seat, times and status — are what you enter. Nomy does not check them with Indian Railways, IRCTC or any airline, and it does not show live running status or delays. Reminders are a convenience, not a guarantee: notifications can be delayed or blocked by your phone. Always confirm your booking, platform and departure time with the railway or airline."
   },
   {
     title: "Your account",
     body:
-      "You are responsible for keeping your account secure. You may not share your account or use Nomy for any unlawful purpose. Guest accounts have limited features and data persistence is not guaranteed."
+      "You are responsible for keeping your account secure. You may not share your account or use Nomy for any unlawful purpose."
   },
   {
     title: "Free & premium access",
@@ -88,7 +93,7 @@ export default function TermsPage() {
               </h1>
               <div className="reveal-element">
                 <p className="text-[12px] font-medium uppercase tracking-[0.15em] text-forest/55">
-                  Effective date · April 17, 2026
+                  Effective date · December 2, 2026
                 </p>
                 <p className="mt-5 max-w-lg text-[15px] leading-7 text-forest/74">
                   By using Nomy, you agree to these terms. We&apos;ve kept them
