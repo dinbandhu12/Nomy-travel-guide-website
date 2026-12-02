@@ -10,6 +10,7 @@ import {
   MapPin,
   MapPinned,
   MessageSquare,
+  Plus,
   Settings2,
   Search,
   ShoppingBag,
@@ -83,7 +84,7 @@ const howItWorks = [
     icon: MapPin,
     title: "Tell Nomy where you're headed",
     text:
-      "Pick a destination and dates. Nomy instantly reads climate, season, and region context no lengthy forms, no manual setup."
+      "Pick a destination and dates. Nomy instantly reads climate, season, and region context — no lengthy forms, no manual setup."
   },
   {
     step: "02",
@@ -97,7 +98,7 @@ const howItWorks = [
     icon: MessageSquare,
     title: "Chat with your AI travel guide",
     text:
-      "Ask anything permit rules, hidden sunset spots, vegetarian cafés, safe taxis. Context-aware answers grounded in your trip."
+      "Ask about your own trip — when to leave for the station, what is left to pack, a vegetarian café near your stay. Context-aware answers grounded in your trip."
   },
   {
     step: "04",
@@ -117,7 +118,7 @@ const toolFeatures = [
   {
     icon: Wallet,
     title: "Budget Tracker",
-    text: "Log spend by category food, transport, stay, shopping. Per-category breakdowns, no spreadsheet."
+    text: "Log spend by category — food, transport, stay, shopping. Per-category breakdowns, no spreadsheet."
   },
   {
     icon: CheckSquare,
@@ -127,7 +128,7 @@ const toolFeatures = [
   {
     icon: StickyNote,
     title: "Trip Notes",
-    text: "A quick scratchpad per trip. Check-in codes, taxi numbers, local tips synced to your account."
+    text: "A quick scratchpad per trip. Check-in codes, taxi numbers, local tips — synced to your account."
   },
   {
     icon: Clock,
@@ -137,7 +138,7 @@ const toolFeatures = [
   {
     icon: WifiOff,
     title: "Offline Ready",
-    text: "Packing lists and saved trips work without network. Built for real India travel trains, hills, remote zones."
+    text: "Packing lists and saved trips work without network. Built for real India travel — trains, hills, remote zones."
   },
   {
     icon: Search,
@@ -355,9 +356,9 @@ export default function FeaturesPage() {
                 Get answers that actually help.
               </h3>
               <p className="mt-4 max-w-sm text-[14px] leading-7 text-white/68">
-                Permit rules, best time to visit a fort, vegetarian restaurants
-                near your stay, safe taxi services — Nomy AI gives real,
-                location-specific answers in seconds.
+                When to leave for the station, what is still left to pack, a
+                vegetarian dinner near your stay — Nomy AI answers from your
+                own trip, in seconds.
               </p>
 
               <ul className="mt-8 space-y-3">
@@ -386,27 +387,34 @@ export default function FeaturesPage() {
               {/* context pill */}
               <div className="flex items-center gap-2 rounded-full border border-forest/12 bg-white px-4 py-2 text-[11px] font-medium text-forest/70 shadow-soft w-fit">
                 <span className="h-1.5 w-1.5 rounded-full bg-mint inline-block" />
-                Trip to Goa · 5 days · Dec 2026
+                Goa · 3 – 5 Dec · Friends · train tonight
               </div>
 
-              {/* chat bubbles */}
+              {/* chat bubbles — the app's reply style: answer first, then
+                  a short list, then the question set apart */}
               {[
                 {
                   role: "user",
-                  text: "Do I need any permits for North Goa beaches?",
+                  text: "When should I leave for the station?"
                 },
                 {
                   role: "ai",
-                  text: "No permits needed for public beaches in North Goa. Some private beach shacks may charge a small entry fee. Anjuna and Vagator tend to be more crowded in December — Morjim and Ashwem are quieter and permit-free.",
+                  text: "Your Goa train leaves at 11:05 PM tonight — coach S4, seat 32. Leave home by 9:45 PM so you're on the platform with time to spare."
                 },
                 {
                   role: "user",
-                  text: "Best sunset spot for December?",
+                  text: "What's still left to pack?"
                 },
                 {
                   role: "ai",
-                  text: "Chapora Fort gives an unobstructed 360° view and is free. Arrive by 5:30 PM in December — sunset is around 6:10 PM. Anjuna cliff is another good one, a bit more crowded but closer to restaurants.",
-                },
+                  text: "31 things, but these matter most for tonight:",
+                  bullets: [
+                    "Phone charger and power bank",
+                    "ID proof for the ticket check",
+                    "Sunscreen and a beach towel"
+                  ],
+                  ask: "Want me to mark any of these as packed?"
+                }
               ].map((msg, i) => (
                 <div
                   key={i}
@@ -420,11 +428,26 @@ export default function FeaturesPage() {
                     }`}
                   >
                     {msg.role === "ai" && (
-                      <p className="mb-1.5 text-[10px] font-medium uppercase tracking-[0.15em] text-mint">
+                      <p className="mb-1.5 text-[10px] font-medium uppercase tracking-[0.15em] text-mint-deep">
                         Nomy AI
                       </p>
                     )}
                     {msg.text}
+                    {msg.bullets && (
+                      <ul className="mt-2 space-y-1">
+                        {msg.bullets.map((b) => (
+                          <li key={b} className="flex gap-2.5">
+                            <span className="mt-[10px] h-1 w-1 shrink-0 rounded-full bg-forest/45" />
+                            {b}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    {msg.ask && (
+                      <p className="mt-3 border-t border-forest/10 pt-3 font-semibold">
+                        {msg.ask}
+                      </p>
+                    )}
                   </div>
                 </div>
               ))}
@@ -471,7 +494,7 @@ export default function FeaturesPage() {
               </span>
             </h2>
             <p className="reveal-element max-w-lg text-[15px] leading-7 text-forest/74">
-              From picking a destination to walking out the door every step
+              From picking a destination to walking out the door — every step
               is shaped by AI context, so planning stays calm and packing stays
               smart.
             </p>
@@ -522,7 +545,7 @@ export default function FeaturesPage() {
             </h2>
             <p className="reveal-element max-w-lg text-[15px] leading-7 text-forest/74">
               On top of the core features, Nomy ships a full toolkit for the
-              small things that trip you up mid-journey budgets, notes,
+              small things that trip you up mid-journey — budgets, notes,
               checklists, and offline safety.
             </p>
           </div>
@@ -547,6 +570,22 @@ export default function FeaturesPage() {
                 </div>
               );
             })}
+            <Link
+              href="#whats-new"
+              className="reveal-element group flex min-h-[200px] flex-col items-center justify-center gap-4 rounded-[20px] border border-dashed border-forest/25 p-7 text-center transition hover:border-forest/45 hover:bg-[#F9F4EA]"
+            >
+              <span className="flex h-16 w-16 items-center justify-center rounded-full bg-forest text-white transition group-hover:scale-105">
+                <Plus className="h-8 w-8" strokeWidth={2.25} />
+              </span>
+              <span>
+                <span className="block text-[17px] font-semibold text-forest">
+                  And more
+                </span>
+                <span className="mt-1 block text-[13px] leading-6 text-forest/70">
+                  See what&apos;s coming in {WHATS_NEW_VERSION}
+                </span>
+              </span>
+            </Link>
           </div>
         </div>
       </section>
@@ -564,7 +603,7 @@ export default function FeaturesPage() {
               <span className="font-serif italic font-normal">five</span>
             </h2>
             <p className="reveal-element max-w-lg text-[15px] leading-7 text-forest/74">
-              Every Indian traveler knows this pain Notes, Docs, WhatsApp,
+              Every Indian traveller knows this pain — Notes, Docs, WhatsApp,
               Weather, Maps. Nomy brings all of it into a single flow.
             </p>
           </div>
