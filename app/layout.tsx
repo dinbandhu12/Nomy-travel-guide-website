@@ -49,7 +49,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} ${serif.variable}`}>
-      <body className="font-[var(--font-inter)] text-ink antialiased">
+      <body className="font-sans text-ink antialiased">
         {children}
       </body>
     </html>

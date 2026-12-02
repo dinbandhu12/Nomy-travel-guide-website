@@ -44,6 +44,27 @@ import { cn } from "@/lib/utils";
 import PageFooter from "@/components/page-footer";
 import { ScrollTrigger, setupGsap } from "@/lib/gsap";
 
+const appScreens = [
+  {
+    src: "/images/app/home-dark.png",
+    alt: "Nomy Home: an upcoming Goa trip, packing progress, weather and Nomy AI",
+    title: "Home knows your day",
+    text: "Your next trip, how much is packed, the sky outside and a nudge from Nomy AI."
+  },
+  {
+    src: "/images/app/plan-dark.png",
+    alt: "A Goa trip plan in Nomy, day by day, with times for each place",
+    title: "A plan you can change",
+    text: "Day by day, with times. Drag to reorder, tick places off as you go."
+  },
+  {
+    src: "/images/app/packing-dark.png",
+    alt: "Nomy packing list: 18 of 49 packed, progress for clothes, essentials and documents",
+    title: "Packing that keeps count",
+    text: "Built for the trip and who's going, with progress for every category."
+  }
+];
+
 export default function HomePage() {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const [navVisible, setNavVisible] = useState(true);
@@ -380,6 +401,44 @@ export default function HomePage() {
                   </div>
                 </div>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* SCREENSHOTS — the real app, dark mode */}
+        <section className="section-block px-6 pb-24 md:pb-32">
+          <div className="mx-auto max-w-[1400px]">
+            <div className="reveal-element text-[11px] font-medium uppercase tracking-[0.2em] text-forest/70">
+              // On your phone
+            </div>
+            <h2 className="reveal-element mt-5 max-w-[760px] font-semibold text-[40px] leading-[1.05] tracking-[-0.03em] text-forest md:text-[56px]">
+              One trip,{" "}
+              <span className="font-serif italic font-normal">
+                start to finish
+              </span>
+            </h2>
+            <div className="mt-14 grid gap-10 sm:grid-cols-3 sm:gap-6 lg:gap-10">
+              {appScreens.map((shot) => (
+                <figure key={shot.src} className="reveal-element">
+                  <div className="mx-auto max-w-[300px] overflow-hidden rounded-[32px] border border-forest/10 bg-[#0C0C0C] shadow-[0_30px_70px_-30px_rgba(5,48,95,0.45)]">
+                    <Image
+                      src={shot.src}
+                      alt={shot.alt}
+                      width={720}
+                      height={1419}
+                      className="h-auto w-full"
+                    />
+                  </div>
+                  <figcaption className="mx-auto mt-5 max-w-[300px]">
+                    <p className="text-[15px] font-semibold text-forest">
+                      {shot.title}
+                    </p>
+                    <p className="mt-1 text-[13.5px] leading-6 text-forest/72">
+                      {shot.text}
+                    </p>
+                  </figcaption>
+                </figure>
+              ))}
             </div>
           </div>
         </section>
@@ -968,13 +1027,18 @@ function HeroSection() {
             + Plan your next trip +
           </p>
 
-          <a
-            href={APK_URL}
-            className="reveal-element button-pill mt-3 inline-flex items-center gap-2 rounded-full bg-forest px-6 py-3.5 text-sm font-medium text-white"
-          >
-            <Download className="h-4 w-4" />
-            Download Free on Android — {APP_VERSION}
-          </a>
+          {/* The reveal lives on the wrapper: GSAP and .button-pill's CSS
+              transform transition on one element fight, and the button
+              stays stuck 40px low, under the Google Play pill. */}
+          <div className="reveal-element mt-3">
+            <a
+              href={APK_URL}
+              className="button-pill inline-flex items-center gap-2 rounded-full bg-forest px-6 py-3.5 text-sm font-medium text-white"
+            >
+              <Download className="h-4 w-4" />
+              Download Free on Android — {APP_VERSION}
+            </a>
+          </div>
 
           <span className="reveal-element mt-5 inline-flex items-center gap-2 rounded-full border border-forest/15 bg-white/80 px-4 py-2 text-[12.5px] font-medium text-forest shadow-[0_8px_24px_-12px_rgba(5,48,95,0.25)] backdrop-blur-sm">
             <PlayStoreIcon className="h-4 w-4" />
